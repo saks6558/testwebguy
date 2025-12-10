@@ -1,0 +1,16 @@
+[
+    {
+        "id": 1709991234567,
+        "name": "MIT515 5kV Insulation Tester",
+        "category": "Insulation Testing",
+        "description": "5 kV Insulation Resistance Tester with CAT IV 600V safety rating.",
+        "image": "https://via.placeholder.com/300?text=MIT515"
+    },
+    {
+        "id": 1709991234568,
+        "name": "DLRO10HD Low Resistance Ohmmeter",
+        "category": "Resistance Ohmmeter",
+        "description": "Dual power 10 A low resistance ohmmeter for heavy duty applications.",
+        "image": "https://via.placeholder.com/300?text=DLRO10HD"
+    }
+]
