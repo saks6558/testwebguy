@@ -1,107 +1,167 @@
 const express = require('express');
-const bodyParser = require('body-parser');
 const cors = require('cors');
+const bodyParser = require('body-parser');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 
+// Load env vars
+require('dotenv').config();
+
+// Connect to Database
+const connectDB = require('./config/db');
+connectDB();
+
+const Product = require('./models/Product');
+
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Middleware
 app.use(cors());
-app.use(bodyParser.json());
-app.use(express.static('public')); // Serve frontend files
+app.use(bodyParser.json({ limit: '500mb' }));
+app.use(bodyParser.urlencoded({ limit: '500mb', extended: true }));
+app.use(express.static('public'));
+app.use('/uploads', express.static('uploads'));
 
-// Configure Multer for Image Uploads
+// Storage Engine
 const storage = multer.diskStorage({
-    destination: (req, file, cb) => {
-        const uploadDir = 'public/uploads';
-        if (!fs.existsSync(uploadDir)) {
-            fs.mkdirSync(uploadDir, { recursive: true });
-        }
-        cb(null, uploadDir);
-    },
-    filename: (req, file, cb) => {
-        cb(null, Date.now() + path.extname(file.originalname));
+    destination: './uploads/',
+    filename: function (req, file, cb) {
+        cb(null, file.fieldname + '-' + Date.now() + path.extname(file.originalname));
     }
 });
-const upload = multer({ storage: storage });
 
-// Database File Path
-const DB_FILE = path.join(__dirname, 'data', 'products.json');
+const upload = multer({
+    storage: storage,
+    limits: { fileSize: 500 * 1024 * 1024 }, // 500MB explicitly calculated
+});
 
-// Ensure DB file exists
-if (!fs.existsSync(path.join(__dirname, 'data'))) {
-    fs.mkdirSync(path.join(__dirname, 'data'));
-}
-if (!fs.existsSync(DB_FILE)) {
-    fs.writeFileSync(DB_FILE, '[]');
-}
-
-// Helper to read/write DB(mock)
-const readDB = () => JSON.parse(fs.readFileSync(DB_FILE));
-const writeDB = (data) => fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
-
-
-// --- API Routes ---
+// -------------------------------------------------------------------
+// API ROUTES (MongoDB Version)
+// -------------------------------------------------------------------
 
 // GET All Products
-app.get('/api/products', (req, res) => {
+app.get('/api/products', async (req, res) => {
     try {
-        const products = readDB();
+        const products = await Product.find().sort({ createdAt: -1 });
         res.json(products);
     } catch (err) {
-        res.status(500).json({ error: 'Failed to read database' });
+        res.status(500).json({ error: 'Server Error' });
     }
 });
 
-// POST New Product (with Image)
-app.post('/api/products', upload.single('image'), (req, res) => {
+// GET Single Product
+app.get('/api/products/:id', async (req, res) => {
     try {
-        const products = readDB();
+        const product = await Product.findById(req.params.id);
+        if (!product) return res.status(404).json({ error: 'Product not found' });
+        res.json(product);
+    } catch (err) {
+        res.status(500).json({ error: 'Server Error' });
+    }
+});
+
+// POST New Product
+app.post('/api/products', upload.fields([{ name: 'image', maxCount: 1 }, { name: 'datasheet', maxCount: 1 }]), async (req, res) => {
+    try {
         const { name, category, description } = req.body;
 
-        let imagePath = '';
-        if (req.file) {
-            imagePath = 'uploads/' + req.file.filename;
+        // Handle Files
+        let imagePath = 'no-photo.jpg';
+        if (req.files['image']) {
+            imagePath = 'uploads/' + req.files['image'][0].filename;
         }
 
-        const newProduct = {
-            id: Date.now(),
+        let datasheetPath = null;
+        if (req.files['datasheet']) {
+            datasheetPath = req.files['datasheet'][0].filename;
+        }
+
+        const newProduct = await Product.create({
             name,
             category,
             description,
-            image: imagePath || 'https://via.placeholder.com/300'
-        };
-
-        products.push(newProduct);
-        writeDB(products);
+            image: imagePath,
+            datasheet: datasheetPath
+        });
 
         res.status(201).json(newProduct);
     } catch (err) {
-        res.status(500).json({ error: 'Failed to save product' });
+        console.error(err);
+        res.status(400).json({ error: 'Failed to create product' });
     }
 });
 
 // DELETE Product
-app.delete('/api/products/:id', (req, res) => {
+app.delete('/api/products/:id', async (req, res) => {
     try {
-        let products = readDB();
-        const id = parseInt(req.params.id);
+        const product = await Product.findById(req.params.id);
 
-        // Optional: Delete image file if exists (skipped for simplicity)
+        if (!product) {
+            return res.status(404).json({ error: 'Product not found' });
+        }
 
-        products = products.filter(p => p.id !== id);
-        writeDB(products);
-
-        res.json({ success: true });
+        await Product.findByIdAndDelete(req.params.id);
+        res.json({ message: 'Product removed' });
     } catch (err) {
-        res.status(500).json({ error: 'Failed to delete product' });
+        console.error(err);
+        res.status(500).json({ error: 'Server Error' });
     }
+});
+
+// PUT Update Product
+app.put('/api/products/:id', upload.fields([{ name: 'image', maxCount: 1 }, { name: 'datasheet', maxCount: 1 }]), async (req, res) => {
+    try {
+        let product = await Product.findById(req.params.id);
+        if (!product) {
+            return res.status(404).json({ error: 'Product not found' });
+        }
+
+        const { name, category, description } = req.body;
+
+        // Update Text Fields
+        if (name) product.name = name;
+        if (category) product.category = category;
+        if (description) product.description = description;
+
+        // Update Files if uploaded
+        if (req.files['image']) {
+            // Optional: Delete old image if not default
+            product.image = 'uploads/' + req.files['image'][0].filename;
+        }
+
+        if (req.files['datasheet']) {
+            product.datasheet = req.files['datasheet'][0].filename;
+        }
+
+        const updatedProduct = await product.save();
+        res.json(updatedProduct);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Server Error' });
+    }
+});
+
+// Ensure Uploads Directory Exists
+if (!fs.existsSync('./uploads')) {
+    fs.mkdirSync('./uploads');
+    console.log('Created uploads directory');
+}
+
+// Global Error Handler
+app.use((err, req, res, next) => {
+    console.error('Global Error:', err);
+    if (err instanceof multer.MulterError) {
+        return res.status(400).json({ error: err.message });
+    }
+    if (err) {
+        return res.status(500).json({ error: err.message || 'Server Error' });
+    }
+    next();
 });
 
 // Start Server
 app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
+    console.log(`Server running on port ${PORT}`);
 });

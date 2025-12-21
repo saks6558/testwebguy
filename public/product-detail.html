@@ -136,8 +136,9 @@
     <header>
         <div class="container navbar">
             <a href="index.html" class="logo">
-                <i class="fas fa-bolt" style="color:red"></i> MEGGER <span>THAILAND</span>
+                <i class="fas fa-bolt" style="color:var(--primary-color)"></i> MEGGER <span>THAILAND</span>
             </a>
+            <div class="mobile-menu-btn"><i class="fas fa-bars"></i></div>
             <nav class="nav-links">
                 <a href="index.html">หน้าแรก</a>
                 <a href="products.html" class="active">สินค้า</a>
@@ -146,7 +147,8 @@
                 <a href="contact.html">ติดต่อเรา</a>
             </nav>
             <div class="header-actions">
-                <a href="tel:02-123-4567" class="btn btn-outline"><i class="fas fa-phone"></i> 02-123-4567</a>
+                <a href="tel:02-123-4567" class="btn btn-outline hidden-mobile"><i class="fas fa-phone"></i>
+                    02-123-4567</a>
             </div>
         </div>
     </header>
@@ -158,17 +160,46 @@
         </div>
     </section>
 
-    <!-- Tech Tabs (Dynamic or Static Template) -->
+    <!-- Tech Tabs -->
     <section class="container tech-tabs" id="techSpecs" style="display:none;">
         <div class="tab-headers">
-            <div class="tab-btn active">ข้อมูลทั่วไป</div>
-            <div class="tab-btn">อุปกรณ์ในกล่อง</div>
+            <button class="tab-btn active" onclick="openTab(event, 'tab-overview')">ข้อมูลทั่วไป</button>
+            <button class="tab-btn" onclick="openTab(event, 'tab-accessories')">อุปกรณ์ในกล่อง</button>
         </div>
-        <div class="tab-content" style="padding: 2rem 0; color:#444;">
+
+        <div id="tab-overview" class="tab-content" style="padding: 2rem 0; color:#444; display:block;">
             <h3>Overview</h3>
             <p id="productDesc" style="line-height:1.8; white-space: pre-wrap;"></p>
         </div>
+
+        <div id="tab-accessories" class="tab-content" style="padding: 2rem 0; color:#444; display:none;">
+            <h3>อุปกรณ์ในกล่อง (In the box)</h3>
+            <ul id="productAccessories" style="list-style-type: disc; margin-left: 1.5rem; line-height: 1.8;">
+                <li>Main Unit</li>
+                <li>Test Leads Set</li>
+                <li>User Manual</li>
+                <li>Calibration Certificate</li>
+                <li>Carry Case</li>
+            </ul>
+        </div>
     </section>
+
+    <script>
+        function openTab(evt, tabName) {
+            const tabs = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].style.display = "none";
+            }
+
+            const tabBtns = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove("active");
+            }
+
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
 
     <!-- Quote Modal -->
     <div id="quoteModal" class="modal">
@@ -192,6 +223,10 @@
                 <div class="form-group">
                     <label>เบอร์โทรศัพท์</label>
                     <input type="tel" placeholder="0xx-xxx-xxxx" required>
+                </div>
+                <div class="form-group">
+                    <label>อีเมล</label>
+                    <input type="email" placeholder="email@example.com" required>
                 </div>
                 <button type="submit" class="btn btn-primary" style="width:100%">ส่งคำขอ</button>
             </form>
@@ -235,10 +270,10 @@
     </footer>
 
     <script src="scripts/main.js"></script>
-    <script src="scripts/store.js"></script>
     <script>
-        // CLIENT_SIDE LOGIC (No Server Required)
-        document.addEventListener('DOMContentLoaded', () => {
+        // CLIENT_SIDE LOGIC (Now using API)
+        document.addEventListener('DOMContentLoaded', async () => {
+            const API_BASE = 'http://localhost:3000';
             const params = new URLSearchParams(window.location.search);
             const id = params.get('id');
 
@@ -250,69 +285,74 @@
                 return;
             }
 
-            const product = window.MeggerStore.getById(id);
+            try {
+                const res = await fetch(`${API_BASE}/api/products/${id}`);
 
-            if (!product) {
-                container.innerHTML = '<div style="grid-column:1/-1; text-align:center;"><h3>ไม่พบสินค้า ID นี้</h3><a href="products.html" class="btn btn-outline">กลับหน้ารวมสินค้า</a></div>';
-                return;
-            }
+                if (!res.ok) {
+                    container.innerHTML = '<div style="grid-column:1/-1; text-align:center;"><h3>ไม่พบสินค้า ID นี้</h3><a href="products.html" class="btn btn-outline">กลับหน้ารวมสินค้า</a></div>';
+                    return;
+                }
 
-            // Render Product
-            let imgMarkup = '';
-            if (product.image && (product.image.startsWith('http') || product.image.startsWith('data:'))) {
-                imgMarkup = `<img src="${product.image}" style="max-height:100%; max-width:100%; object-fit:contain;">`;
-            } else {
-                imgMarkup = `<i class="fas fa-bolt fa-10x" style="color:#ddd"></i>`;
-            }
+                const product = await res.json();
 
-            const hasDatasheet = !!(product.datasheet && product.datasheet.length > 0);
+                // Render Product
+                const imagePath = (product.image && product.image !== 'no-photo.jpg')
+                    ? (product.image.startsWith('http') ? product.image : `${API_BASE}/${product.image}`)
+                    : 'https://via.placeholder.com/400';
 
-            container.innerHTML = `
-                <div class="product-gallery">
-                        <div style="height:400px; display:flex; align-items:center; justify-content:center; overflow:hidden;">
-                        ${imgMarkup}
+                const hasDatasheet = !!product.datasheet;
+                const datasheetLink = hasDatasheet ? `${API_BASE}/uploads/${product.datasheet}` : '#';
+
+                container.innerHTML = `
+                    <div class="product-gallery">
+                            <div style="height:400px; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                                <img src="${imagePath}" style="max-height:100%; max-width:100%; object-fit:contain;">
+                            </div>
+                    </div>
+                    <div class="product-main-content">
+                        <h1>${product.name}</h1>
+                        <p class="product-subtitle">${product.category}</p>
+                        
+                        <div style="margin-bottom:2rem; line-height:1.6;">
+                            ${product.description ? product.description.replace(/\n/g, '<br>') : ''}
                         </div>
-                </div>
-                <div class="product-main-content">
-                    <h1>${product.name}</h1>
-                    <p class="product-subtitle">${product.category}</p>
-                    
-                    <div style="margin-bottom:2rem; line-height:1.6;">
-                        ${product.description ? product.description.replace(/\n/g, '<br>') : ''}
-                    </div>
 
-                    <ul class="key-features">
-                        <li><i class="fas fa-check-circle"></i> High Accuracy & Reliability</li>
-                        <li><i class="fas fa-check-circle"></i> Rugged Design for Field Use</li>
-                        <li><i class="fas fa-check-circle"></i> International Safety Standards</li>
-                    </ul>
+                        <ul class="key-features">
+                            <li><i class="fas fa-check-circle"></i> High Accuracy & Reliability</li>
+                            <li><i class="fas fa-check-circle"></i> Rugged Design for Field Use</li>
+                            <li><i class="fas fa-check-circle"></i> International Safety Standards</li>
+                        </ul>
 
-                    <div class="cta-actions">
-                        <button onclick="openModal('quoteModal')" class="btn btn-primary" style="flex:1;">
-                            <i class="fas fa-file-invoice-dollar"></i> ขอใบเสนอราคา
-                        </button>
-                        <a href="https://line.me/ti/p/~meggerth" target="_blank" class="btn btn-outline" style="flex:1; justify-content:center;">
-                            <i class="fab fa-line"></i> ปรึกษาผู้เชี่ยวชาญ
-                        </a>
-                    </div>
-                    
-                    ${hasDatasheet ? `
-                        <p style="font-size:0.9rem; margin-top:1.5rem;">
-                            <!-- Mock Download Interaction -->
-                            <a href="#" onclick="alert('Downloading: ${product.datasheet}'); return false;" class="btn-text" style="color:var(--primary-color); display:flex; align-items:center; gap:0.5rem; font-weight:600;">
-                                <i class="fas fa-file-pdf fa-lg"></i> ดาวน์โหลด Datasheet (PDF)
+                        <div class="cta-actions">
+                            <button onclick="openModal('quoteModal')" class="btn btn-primary" style="flex:1;">
+                                <i class="fas fa-file-invoice-dollar"></i> ขอใบเสนอราคา
+                            </button>
+                            <a href="https://line.me/ti/p/~meggerth" target="_blank" class="btn btn-outline" style="flex:1; justify-content:center;">
+                                <i class="fab fa-line"></i> ปรึกษาผู้เชี่ยวชาญ
                             </a>
-                        </p>
-                    ` : ''}
-                </div>
-            `;
+                        </div>
+                        
+                        ${hasDatasheet ? `
+                            <p style="font-size:0.9rem; margin-top:1.5rem;">
+                                <a href="${datasheetLink}" target="_blank" class="btn-text" style="color:var(--primary-color); display:flex; align-items:center; gap:0.5rem; font-weight:600;">
+                                    <i class="fas fa-file-pdf fa-lg"></i> ดาวน์โหลด Datasheet (${product.datasheet})
+                                </a>
+                            </p>
+                        ` : ''}
+                    </div>
+                `;
 
-            // Update Tech Specs Description
-            document.getElementById('productDesc').innerText = product.description || '';
-            if (document.getElementById('quoteProductName')) {
-                document.getElementById('quoteProductName').value = product.name;
+                // Update Tech Specs Description
+                document.getElementById('productDesc').innerText = product.description || '';
+                if (document.getElementById('quoteProductName')) {
+                    document.getElementById('quoteProductName').value = product.name;
+                }
+                techSection.style.display = 'block';
+
+            } catch (err) {
+                console.error(err);
+                container.innerHTML = '<div style="grid-column:1/-1; text-align:center;"><h3>Error Loading Product</h3></div>';
             }
-            techSection.style.display = 'block';
         });
     </script>
 </body>

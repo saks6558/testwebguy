@@ -15,9 +15,9 @@
     <header>
         <div class="container navbar">
             <a href="index.html" class="logo">
-                <!-- Using inline style for Megger Red -->
-                <i class="fas fa-bolt" style="color:red"></i> MEGGER <span>THAILAND</span>
+                <i class="fas fa-bolt" style="color:var(--primary-color)"></i> MEGGER <span>THAILAND</span>
             </a>
+            <div class="mobile-menu-btn"><i class="fas fa-bars"></i></div>
             <nav class="nav-links">
                 <a href="index.html">หน้าแรก</a>
                 <a href="products.html" class="active">สินค้า</a>
@@ -26,19 +26,16 @@
                 <a href="contact.html">ติดต่อเรา</a>
             </nav>
             <div class="header-actions">
-                <a href="tel:02-123-4567" class="btn btn-outline"><i class="fas fa-phone"></i> 02-123-4567</a>
+                <a href="tel:02-123-4567" class="btn btn-outline hidden-mobile"><i class="fas fa-phone"></i>
+                    02-123-4567</a>
             </div>
 
-            <!-- Mobile Menu Toggle -->
-            <div class="menu-toggle" style="display:none; color:white; font-size:1.5rem; cursor:pointer;">
-                <i class="fas fa-bars"></i>
-            </div>
+
         </div>
     </header>
 
     <!-- Page Header -->
-    <section class="page-header"
-        style="background: var(--secondary-color); padding: 4rem 0; color: white; text-align: center;">
+    <section class="page-header bg-products" style="text-align: center;">
         <div class="container">
             <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">สินค้าทั้งหมด</h1>
             <p style="color: #ccc;">เทคโนโลยีการตรวจสอบและวัดค่าไฟฟ้าแรงสูงระดับโลก</p>
@@ -49,11 +46,18 @@
     <section class="container" style="padding: 4rem 0;">
 
         <!-- Filter Controls (Visual Only) -->
+        <div class="search-container" style="max-width: 500px; margin: 0 auto 2rem; position: relative;">
+            <input type="text" id="searchInput" placeholder="Search products..."
+                style="width: 100%; padding: 1rem 1rem 1rem 3rem; border: 1px solid #ddd; border-radius: 50px; font-size: 1rem; outline: none; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+            <i class="fas fa-search"
+                style="position: absolute; left: 1.2rem; top: 50%; transform: translateY(-50%); color: #999;"></i>
+        </div>
+
         <div class="filter-controls" style="text-align:center; margin-bottom:3rem;">
-            <button class="btn btn-outline active">ทั้งหมด</button>
-            <button class="btn btn-outline" style="border-color:#ddd; color:#666;">Insulation Testing</button>
-            <button class="btn btn-outline" style="border-color:#ddd; color:#666;">Cable Fault</button>
-            <button class="btn btn-outline" style="border-color:#ddd; color:#666;">Resistance</button>
+            <button class="btn btn-outline active" data-filter="all">ทั้งหมด</button>
+            <button class="btn btn-outline" data-filter="Insulation Testing">Insulation Testing</button>
+            <button class="btn btn-outline" data-filter="Cable Fault">Cable Fault</button>
+            <button class="btn btn-outline" data-filter="Resistance">Resistance</button>
         </div>
 
         <div class="product-grid" id="productGrid">
@@ -102,39 +106,48 @@
     </footer>
 
     <script src="scripts/main.js"></script>
-    <script src="scripts/store.js"></script>
     <script>
-        // CLIENT-SIDE LOGIC (No Server Required)
-        document.addEventListener('DOMContentLoaded', () => {
+        // CLIENT-SIDE LOGIC (Now fetching from Server API)
+        document.addEventListener('DOMContentLoaded', async () => {
             const grid = document.getElementById('productGrid');
+            const searchInput = document.getElementById('searchInput');
+            const filterBtns = document.querySelectorAll('.filter-controls button'); // Fixed selector
 
-            // Artificial delay to show skeleton
-            setTimeout(() => {
-                const products = window.MeggerStore.getAll();
+            const API_BASE = 'http://localhost:3000';
+
+            let allProducts = [];
+            let currentFilter = 'all';
+
+            // Function to render products
+            function renderProducts(products) {
                 grid.innerHTML = '';
 
                 if (products.length === 0) {
                     grid.innerHTML = `
                         <div style="grid-column: 1/-1; text-align: center; padding: 4rem;">
                             <i class="fas fa-box-open fa-3x" style="color:#ddd; margin-bottom:1rem;"></i>
-                            <h3 style="color:#666;">ยังไม่มีสินค้าในระบบ</h3>
-                            <a href="admin.html" class="btn btn-outline" style="margin-top:1rem;">ไปที่หน้า Admin เพื่อเพิ่มสินค้า</a>
+                            <h3 style="color:#666;">ไม่พบสินค้า</h3>
+                            <p style="color:#999;">ลองค้นหาด้วยคำสำคัญอื่น</p>
                         </div>
                     `;
                     return;
                 }
 
                 products.forEach(p => {
-
                     let imgMarkup = '';
-                    if (p.image && (p.image.startsWith('http') || p.image.startsWith('data:'))) {
-                        imgMarkup = `<img src="${p.image}" alt="${p.name}">`;
+                    // Use server path or placeholder
+                    if (p.image && p.image !== 'no-photo.jpg') {
+                        const imgSrc = p.image.startsWith('http') ? p.image : `${API_BASE}/${p.image}`;
+                        imgMarkup = `<img src="${imgSrc}" alt="${p.name}">`;
                     } else {
                         imgMarkup = `<i class="fas fa-bolt fa-4x" style="color:#ddd"></i>`;
                     }
 
                     const card = document.createElement('div');
                     card.className = 'product-card';
+                    // Use _id from MongoDB
+                    const productId = p._id || p.id;
+
                     card.innerHTML = `
                         <div class="product-img">
                              ${imgMarkup}
@@ -146,14 +159,55 @@
                             <h3 class="product-title" style="font-size:1.1rem; margin-bottom:1.5rem; height:2.4em; overflow:hidden;">
                                 ${p.name}
                             </h3>
-                            <a href="product-detail.html?id=${p.id}" class="btn btn-outline" style="width:100%; justify-content:center;">
+                            <a href="product-detail.html?id=${productId}" class="btn btn-outline" style="width:100%; justify-content:center;">
                                 ดูรายละเอียด
                             </a>
                         </div>
                     `;
                     grid.appendChild(card);
                 });
-            }, 500);
+            }
+
+            // Function to filter products
+            function filterProducts() {
+                const searchTerm = searchInput.value.toLowerCase();
+
+                const filtered = allProducts.filter(p => {
+                    const matchesSearch = p.name.toLowerCase().includes(searchTerm) ||
+                        p.category.toLowerCase().includes(searchTerm);
+                    const matchesCategory = currentFilter === 'all' || p.category === currentFilter;
+
+                    return matchesSearch && matchesCategory;
+                });
+
+                renderProducts(filtered);
+            }
+
+            // Event Listeners
+            searchInput.addEventListener('input', filterProducts);
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Update active state
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    // Update filter
+                    currentFilter = btn.innerText === 'ทั้งหมด' ? 'all' : btn.innerText;
+                    filterProducts();
+                });
+            });
+
+            // Initial Load from API
+            try {
+                const res = await fetch(`${API_BASE}/api/products`);
+                if (!res.ok) throw new Error('API Error');
+                allProducts = await res.json();
+                renderProducts(allProducts);
+            } catch (err) {
+                console.error(err);
+                grid.innerHTML = '<div style="grid-column:1/-1; text-align:center;"><h3>Connection Error</h3><p>Ensure Server is running (npm start)</p></div>';
+            }
         });
     </script>
 </body>

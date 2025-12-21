@@ -17,6 +17,11 @@
             <a href="index.html" class="logo">
                 <i class="fas fa-bolt" style="color:var(--primary-color)"></i> MEGGER <span>THAILAND</span>
             </a>
+
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+
             <nav class="nav-links">
                 <a href="index.html" class="active">หน้าแรก</a>
                 <a href="products.html">สินค้า</a>
@@ -25,7 +30,8 @@
                 <a href="contact.html">ติดต่อเรา</a>
             </nav>
             <div class="header-actions">
-                <a href="tel:02-123-4567" class="btn btn-outline"><i class="fas fa-phone"></i> 02-123-4567</a>
+                <a href="tel:02-123-4567" class="btn btn-outline hidden-mobile"><i class="fas fa-phone"></i>
+                    02-123-4567</a>
             </div>
         </div>
     </header>
@@ -34,103 +40,231 @@
     <section class="hero">
         <div class="hero-bg"></div>
         <div class="container hero-content">
-            <span class="hero-tag">
-                PREMIUM B2B SOLUTIONS
-            </span>
-            <h1 class="hero-title">
-                Expert High Voltage <br>Testing Equipment
-            </h1>
+            <h1 class="hero-title">Expert High Voltage <br>Testing Equipment</h1>
             <p class="hero-desc">
                 มั่นใจในทุกการทดสอบด้วยเครื่องมือมาตรฐานระดับโลก จากผู้เชี่ยวชาญตัวจริงที่คุณวางใจได้
             </p>
-            <div class="d-flex gap-sm justify-center">
-                <a href="products.html" class="btn btn-primary"
-                    style="padding: 1rem 2.5rem; font-size:1.1rem;">ดูสินค้าทั้งหมด</a>
+            <div class="d-flex gap-md" style="justify-content:center;">
+                <a href="products.html" class="btn btn-primary">ดูสินค้าทั้งหมด</a>
                 <a href="services.html" class="btn btn-ghost">บริการของเรา</a>
             </div>
         </div>
     </section>
 
-    <!-- 4 Service Pillars -->
-    <section class="container">
+    <!-- Trusted Partners (Social Proof) -->
+    <section class="section-padding" style="padding-bottom: 2rem; background: #fafafa; border-bottom: 1px solid #eee;">
+        <div class="container">
+            <p class="text-center mb-4"
+                style="color:var(--text-muted); font-weight:600; letter-spacing:1px; text-transform:uppercase;">Trusted
+                by Industry Leaders</p>
+            <div class="logo-strip">
+                <!-- Using FontAwesome icons as placeholders for logos -->
+                <div class="d-flex align-center gap-sm" style="font-size:1.5rem; font-weight:700; color:#555"><i
+                        class="fas fa-industry fa-lg"></i> EGAT</div>
+                <div class="d-flex align-center gap-sm" style="font-size:1.5rem; font-weight:700; color:#555"><i
+                        class="fas fa-bolt fa-lg"></i> PEA</div>
+                <div class="d-flex align-center gap-sm" style="font-size:1.5rem; font-weight:700; color:#555"><i
+                        class="fas fa-city fa-lg"></i> MEA</div>
+                <div class="d-flex align-center gap-sm" style="font-size:1.5rem; font-weight:700; color:#555"><i
+                        class="fas fa-subway fa-lg"></i> BTS</div>
+                <div class="d-flex align-center gap-sm" style="font-size:1.5rem; font-weight:700; color:#555"><i
+                        class="fas fa-train fa-lg"></i> SRT</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Pillars -->
+    <section class="container" style="position:relative; z-index:2; margin-bottom: 4rem;">
         <div class="service-pillars">
+            <div class="section-header">
+                <h2>Why Choose Megger Thailand</h2>
+                <p>เราไม่ได้แค่ขายเครื่องมือ แต่เราส่งมอบโซลูชันที่ครบวงจร</p>
+            </div>
             <div class="pillars-grid">
                 <div class="pillar-card">
-                    <div class="pillar-icon"><i class="fas fa-shopping-cart"></i></div>
-                    <h3>Sales</h3>
-                    <p>ตัวแทนจำหน่ายอย่างเป็นทางการ มั่นใจได้ของแท้ 100%</p>
+                    <i class="fas fa-award pillar-icon"></i>
+                    <h3>World Class Quality</h3>
+                    <p class="text-muted">เครื่องมือวัดมาตรฐานยุโรป ทนทาน แม่นยำ และเชื่อถือได้</p>
                 </div>
                 <div class="pillar-card">
-                    <div class="pillar-icon"><i class="fas fa-tools"></i></div>
-                    <h3>Repair Center</h3>
-                    <p>ศูนย์ซ่อมมาตรฐานสากล โดยวิศวกรที่ผ่านการรับรอง</p>
+                    <i class="fas fa-tools pillar-icon"></i>
+                    <h3>Expert Support</h3>
+                    <p class="text-muted">ทีมวิศวกรผู้เชี่ยวชาญพร้อมให้คำปรึกษาและแก้ไขปัญหาหน้างาน</p>
                 </div>
                 <div class="pillar-card">
-                    <div class="pillar-icon"><i class="fas fa-microscope"></i></div>
-                    <h3>Calibration</h3>
-                    <p>บริการสอบเทียบเครื่องมือวัด ออกใบรับรอง ISO 17025</p>
+                    <i class="fas fa-shipping-fast pillar-icon"></i>
+                    <h3>Fast Service</h3>
+                    <p class="text-muted">บริการสอบเทียบและซ่อมรวดเร็ว ด้วยอะไหล่แท้จากโรงงาน</p>
                 </div>
                 <div class="pillar-card">
-                    <div class="pillar-icon"><i class="fas fa-clock"></i></div>
-                    <h3>Rental</h3>
-                    <p>บริการให้เช่าเครื่องมือวัด สำหรับงานด่วนหรืองานระยะสั้น</p>
+                    <i class="fas fa-chalkboard-teacher pillar-icon"></i>
+                    <h3>Professional Training</h3>
+                    <p class="text-muted">คอร์สอบรมการใช้งานจริง เพื่อความปลอดภัยสูงสุด</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Featured Products -->
-    <section class="container section-padding">
-        <div class="section-header">
-            <h2>สินค้าแนะนำ</h2>
-            <p>เครื่องมือวัดและทดสอบที่ได้รับความนิยมสูงสุดในกลุ่มอุตสาหกรรม</p>
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container stats-grid">
+            <div class="stat-item">
+                <h3>50+</h3>
+                <p>Years Experience</p>
+            </div>
+            <div class="stat-item">
+                <h3>10k+</h3>
+                <p>Units Sold</p>
+            </div>
+            <div class="stat-item">
+                <h3>24/7</h3>
+                <p>Expert Support</p>
+            </div>
+            <div class="stat-item">
+                <h3>100%</h3>
+                <p>Safety Record</p>
+            </div>
         </div>
-        <script src="scripts/main.js"></script>
-        <script src="scripts/store.js"></script>
-        <script>
-            // Render Featured Products from LocalStorage
-            document.addEventListener('DOMContentLoaded', () => {
-                const grid = document.querySelector('.product-grid');
-                const products = window.MeggerStore.getAll();
+    </section>
 
-                // Get first 4 items for "Featured"
-                const featuredProducts = products.slice(0, 4);
-
-                grid.innerHTML = '';
-
-                if (featuredProducts.length === 0) {
-                    grid.innerHTML = `
-                    <div style="grid-column: 1/-1; text-align: center; padding: 2rem;">
-                         <p style="color:#999">ยังไม่มีสินค้าแนะนำ</p>
+    <!-- Success Stories (Portfolio) -->
+    <section class="portfolio-section section-padding">
+        <div class="container">
+            <div class="d-flex justify-between align-center mb-4" style="flex-wrap:wrap; gap:1rem;">
+                <div>
+                    <h2 style="color:white; margin-bottom:0.5rem;">Proven Track Record</h2>
+                    <div class="section-header">
+                        <h2>Latest Insights & News</h2>
+                        <p>บทความสาระความรู้และข่าวสารล่าสุดจากวงการไฟฟ้า</p>
                     </div>
-                `;
-                    return;
-                }
 
-                featuredProducts.forEach(p => {
-                    let imgMarkup = '';
-                    if (p.image && (p.image.startsWith('http') || p.image.startsWith('data:'))) {
-                        imgMarkup = `<img src="${p.image}" alt="${p.name}">`;
-                    } else {
-                        imgMarkup = `<i class="fas fa-bolt fa-4x" style="color:#ddd"></i>`;
-                    }
+                    <div class="blog-grid">
+                        <article class="blog-card">
+                            <div class="blog-img">
+                                <i class="fas fa-newspaper fa-3x" style="color:#ddd"></i>
+                            </div>
+                            <div class="blog-content">
+                                <div class="blog-date"><i class="far fa-calendar"></i> 10 Dec 2024</div>
+                                <h3 class="h4 mb-2">เทคนิคการเลือกเครื่องทดสอบฉนวน</h3>
+                                <p class="text-muted mb-3" style="font-size:0.9rem;">เจาะลึกวิธีการเลือก Insulation
+                                    Tester
+                                    ให้เหมาะกับหน้างานและมาตรฐานความปลอดภัย...</p>
+                                <a href="blog-detail.html?id=1" class="btn-text">อ่านเพิ่มเติม &rarr;</a>
+                            </div>
+                        </article>
 
+                        <article class="blog-card">
+                            <div class="blog-img">
+                                <i class="fas fa-video fa-3x" style="color:#ddd"></i>
+                            </div>
+                            <div class="blog-content">
+                                <div class="blog-date"><i class="far fa-calendar"></i> 5 Dec 2024</div>
+                                <h3 class="h4 mb-2">สัมมนาออนไลน์: Smart Grid Testing</h3>
+                                <p class="text-muted mb-3" style="font-size:0.9rem;">
+                                    สรุปประเด็นสำคัญจากงานสัมมนาเรื่องการทดสอบระบบโครงข่ายไฟฟ้าอัจฉริยะ...</p>
+                                <a href="blog-detail.html?id=2" class="btn-text">อ่านเพิ่มเติม &rarr;</a>
+                            </div>
+                        </article>
+
+                        <article class="blog-card">
+                            <div class="blog-img">
+                                <i class="fas fa-award fa-3x" style="color:#ddd"></i>
+                            </div>
+                            <div class="blog-content">
+                                <div class="blog-date"><i class="far fa-calendar"></i> 28 Nov 2024</div>
+                                <h3 class="h4 mb-2">Megger คว้ารางวัลนวัตกรรมยอดเยี่ยม</h3>
+                                <p class="text-muted mb-3" style="font-size:0.9rem;">ความสำเร็จล่าสุดของ Megger
+                                    ในเวทีระดับโลก
+                                    การันตีความเป็นผู้นำด้านเทคโนโลยี...</p>
+                                <a href="blog-detail.html?id=3" class="btn-text">อ่านเพิ่มเติม &rarr;</a>
+                            </div>
+                        </article>
+                    </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="mb-3" style="font-size:2.5rem;">ยกระดับมาตรฐานการทำงานของคุณวันนี้</h2>
+            <p class="mb-4" style="font-size:1.2rem; opacity:0.9;">ปรึกษาผู้เชี่ยวชาญฟรี หรือนัดหมายเพื่อสาธิตสินค้า</p>
+            <div class="d-flex gap-md justify-center">
+                <a href="contact.html" class="btn" style="background:white; color:var(--primary-color);">
+                    <i class="fas fa-comments"></i> ติดต่อเราเลย
+                </a>
+                <a href="products.html" class="btn btn-outline" style="border-color:white; color:white;">
+                    <i class="fas fa-search"></i> ค้นหาสินค้า
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>Megger Thailand</h4>
+                <p>ผู้นำด้านเครื่องมือวัดและทดสอบไฟฟ้าแรงสูงครบวงจร</p>
+                <div class="d-flex gap-sm mt-2">
+                    <i class="fab fa-facebook fa-lg" style="cursor:pointer"></i>
+                    <i class="fab fa-line fa-lg" style="cursor:pointer"></i>
+                    <i class="fab fa-youtube fa-lg" style="cursor:pointer"></i>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>สินค้า</h4>
+                <ul>
+                    <li><a href="#">Cable Fault Locators</a></li>
+                    <li><a href="#">Circuit Breaker Test</a></li>
+                    <li><a href="#">Insulation Testers</a></li>
+                    <li><a href="#">Low Resistance Ohmmeters</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>บริการลูกค้า</h4>
+                <ul>
+                    <li><a href="#">แจ้งซ่อมสินค้า</a></li>
+                    <li><a href="#">ดาวน์โหลด Software</a></li>
+                    <li><a href="#">ตารางอบรมสัมมนา</a></li>
+                    <li><a href="#">บทความ & ข่าวสาร</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>ติดต่อสอบถาม</h4>
+                <p style="color:#999; font-size:0.9rem;">
+                    <i class="fas fa-map-marker-alt"></i> 123 อาคารตัวอย่าง กรุงเทพฯ<br>
+                    <i class="fas fa-phone"></i> 02-123-4567<br>
+                    <i class="fas fa-envelope"></i> sales@megger.co.th
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/portfolio-data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load Top 3 Portfolio Items
+            const grid = document.getElementById('homePortfolioGrid');
+            if (grid && window.PortfolioData) {
+                // Get top 3 (newest first because we prepend in admin)
+                const top3 = window.PortfolioData.slice(0, 3);
+
+                top3.forEach(item => {
                     const card = document.createElement('div');
-                    card.className = 'product-card';
+                    card.className = 'portfolio-card';
                     card.innerHTML = `
-                    <div class="product-img">
-                        ${imgMarkup}
-                    </div>
-                    <div class="product-info">
-                        <div class="product-category">${p.category}</div>
-                        <h3 class="product-title" style="height:2.4em; overflow:hidden;">${p.name}</h3>
-                        <a href="product-detail.html?id=${p.id}" class="btn btn-outline w-100">ดูรายละเอียด</a>
-                    </div>
-                `;
+                        <div style="height:200px; background: url('${item.image}') center/cover;"></div>
+                        <div class="portfolio-content">
+                            <span class="status-badge ${item.statusClass} mb-2">${item.category}</span>
+                            <h3 class="h4 mb-2" style="color:white">${item.title}</h3>
+                            <p style="color:rgba(255,255,255,0.7); font-size:0.9rem;">${item.description}</p>
+                        </div>
+                    `;
                     grid.appendChild(card);
                 });
-            });
-        </script>
+            }
+        });
+    </script>
 </body>
 
 </html>

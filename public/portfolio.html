@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Portfolio - Megger Thailand</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Header (Same as other pages, NO link to Portfolio) -->
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="logo">
+                <i class="fas fa-bolt" style="color:var(--primary-color)"></i> MEGGER <span>THAILAND</span>
+            </a>
+            <div class="mobile-menu-btn"><i class="fas fa-bars"></i></div>
+            <nav class="nav-links">
+                <a href="index.html">หน้าแรก</a>
+                <a href="products.html">สินค้า</a>
+                <a href="services.html">บริการ</a>
+                <a href="about.html">เกี่ยวกับเรา</a>
+                <a href="contact.html">ติดต่อเรา</a>
+            </nav>
+            <div class="header-actions">
+                <a href="tel:02-123-4567" class="btn btn-outline hidden-mobile"><i class="fas fa-phone"></i>
+                    02-123-4567</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header"
+        style="background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80');">
+        <div class="container text-center">
+            <h1>Proven Track Record</h1>
+            <p>ผลงานและความสำเร็จของเรา</p>
+        </div>
+    </section>
+
+    <!-- Portfolio Grid -->
+    <section class="container" style="padding: 4rem 0;">
+        <div class="portfolio-grid" id="fullPortfolioGrid"
+            style="grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));">
+            <!-- Content will be injected by JS -->
+            <div class="text-center" style="grid-column: 1/-1;">
+                <i class="fas fa-spinner fa-spin fa-2x"></i> Loading...
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>Megger Thailand</h4>
+                <p style="color:#999; font-size:0.9rem;">ผู้นำด้านเครื่องมือวัดและทดสอบไฟฟ้าแรงสูงครบวงจร</p>
+            </div>
+            <div class="footer-col">
+                <h4>สินค้า</h4>
+                <ul>
+                    <li><a href="#">Cable Fault Locators</a></li>
+                    <li><a href="#">Circuit Breaker Test</a></li>
+                    <li><a href="#">Insulation Testers</a></li>
+                    <li><a href="#">Low Resistance Ohmmeters</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>บริการลูกค้า</h4>
+                <ul>
+                    <li><a href="#">แจ้งซ่อมสินค้า</a></li>
+                    <li><a href="#">ดาวน์โหลด Software</a></li>
+                    <li><a href="#">ตารางอบรมสัมมนา</a></li>
+                    <li><a href="#">ติดต่อเรา</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>ติดต่อสอบถาม</h4>
+                <p style="color:#999; font-size:0.9rem;">
+                    <i class="fas fa-map-marker-alt"></i> 123 อาคารตัวอย่าง กรุงเทพฯ<br>
+                    <i class="fas fa-phone"></i> 02-123-4567<br>
+                    <i class="fas fa-envelope"></i> sales@megger.co.th
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/portfolio-data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('fullPortfolioGrid');
+            const data = window.PortfolioData || [];
+
+            grid.innerHTML = ''; // Clear loader
+
+            if (data.length === 0) {
+                grid.innerHTML = '<p class="text-center">ไม่พบข้อมูลผลงาน</p>';
+                return;
+            }
+
+            data.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'portfolio-card';
+                // Override background for this page to be light since section is white
+                card.style.background = 'white';
+                card.style.border = '1px solid #eee';
+                card.style.color = 'var(--text-main)';
+                card.style.boxShadow = 'var(--shadow-md)';
+
+                card.innerHTML = `
+                    <div style="height:250px; background: url('${item.image}') center/cover;"></div>
+                    <div class="portfolio-content">
+                        <span class="status-badge ${item.statusClass} mb-2">${item.category}</span>
+                        <h3 class="h4 mb-2" style="color:var(--secondary-color)">${item.title}</h3>
+                        <p style="color:var(--text-muted); font-size:0.95rem;">${item.description}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        });
+    </script>
+</body>
+
+</html>
