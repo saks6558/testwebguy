@@ -4,9 +4,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us - Megger Thailand</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- Primary Meta Tags -->
+    <title>ติดต่อเรา - Megger Thailand</title>
+    <meta name="title" content="ติดต่อเรา - Megger Thailand">
+    <meta name="description"
+        content="ติดต่อ Megger Thailand สำหรับคำปรึกษา สั่งซื้อสินค้า หรือบริการหลังการขาย โทร 02-123-4567">
+    <meta name="keywords" content="megger, contact, ติดต่อ, thailand, ที่อยู่">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.megger.co.th/contact.html">
+    <meta property="og:title" content="ติดต่อเรา - Megger Thailand">
+    <meta property="og:description" content="ติดต่อ Megger Thailand สำหรับคำปรึกษา สั่งซื้อสินค้า หรือบริการ">
+    <meta property="og:image" content="https://www.megger.co.th/images/og-contact.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.megger.co.th/contact.html">
+    <meta property="twitter:title" content="ติดต่อเรา | Megger Thailand">
+    <meta property="twitter:description" content="ติดต่อ Megger Thailand">
+    <meta name="author" content="Megger Thailand">
+    <meta name="language" content="Thai">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://www.megger.co.th/contact.html">
+
+    <!-- Stylesheets -->
     <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/utilities.css">
+    <link rel="stylesheet" href="styles/cookie-consent.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
     <style>
         .contact-layout {
             display: grid;
@@ -93,11 +133,23 @@
                     </div>
                 </div>
 
-                <div class="d-flex gap-sm">
+                <div class="d-flex gap-sm mb-4">
                     <i class="fas fa-clock" style="color:var(--primary-color); font-size:1.5rem; margin-top:5px;"></i>
                     <div>
                         <h4 style="color:white; margin-bottom:0.5rem;">Business Hours</h4>
                         <p style="color:#aaa;">จันทร์ - ศุกร์: 08:30 - 17:30</p>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-4" style="border-top:1px solid rgba(255,255,255,0.1);">
+                    <h4 style="color:white; margin-bottom:1rem;">Follow & Contact us</h4>
+                    <div class="d-flex gap-md" style="align-items:center;">
+                        <a href="https://lin.ee/uC7cOCh" target="_blank">
+                            <img src="https://scdn.line-apps.com/n/line_add_friends/btn/th.png" alt="เพิ่มเพื่อน"
+                                height="36" border="0">
+                        </a>
+                        <a href="#" style="color:white;"><i class="fab fa-facebook fa-2x"></i></a>
+                        <a href="#" style="color:white;"><i class="fab fa-youtube fa-2x"></i></a>
                     </div>
                 </div>
             </div>
@@ -106,10 +158,10 @@
         <!-- Contact Form -->
         <div class="card" style="padding: 2.5rem;">
             <h3 class="mb-4">ส่งข้อความถึงเรา</h3>
-            <form>
+            <form id="contactForm">
                 <div class="form-group">
                     <label>หัวข้อติดต่อ</label>
-                    <select class="form-control">
+                    <select name="topic" class="form-control">
                         <option>ฝ่ายขาย (Sales)</option>
                         <option>ฝ่ายบริการเทคนิค (Technical Support)</option>
                         <option>ต้องการตัวแทนจำหน่าย (Distributor)</option>
@@ -118,28 +170,62 @@
                 <div class="d-flex gap-md mb-2" style="flex-wrap: wrap;">
                     <div class="form-group" style="flex:1; min-width: 200px;">
                         <label>ชื่อ-นามสกุล</label>
-                        <input type="text" class="form-control" placeholder="ชื่อของคุณ">
+                        <input type="text" name="name" class="form-control" placeholder="ชื่อของคุณ" required>
                     </div>
                     <div class="form-group" style="flex:1; min-width: 200px;">
                         <label>เบอร์โทร</label>
-                        <input type="tel" class="form-control" placeholder="เบอร์ติดต่อกลับ">
+                        <input type="tel" name="tel" class="form-control" placeholder="เบอร์ติดต่อกลับ">
                     </div>
                 </div>
                 <div class="form-group">
                     <label>อีเมล</label>
-                    <input type="email" class="form-control" placeholder="example@company.com">
+                    <input type="email" name="email" class="form-control" placeholder="example@company.com" required>
                 </div>
                 <div class="form-group">
                     <label>ข้อความ</label>
-                    <textarea class="form-control" rows="5" placeholder="รายละเอียดที่ต้องการสอบถาม..."></textarea>
+                    <textarea name="message" class="form-control" rows="5" placeholder="รายละเอียดที่ต้องการสอบถาม..."
+                        required></textarea>
                 </div>
-                <button type="button" class="btn btn-primary w-100"
-                    onclick="alert('ส่งข้อความเรียบร้อย! เจ้าหน้าที่จะติดต่อกลับโดยเร็วที่สุด')">
+                <button type="submit" class="btn btn-primary w-100">
                     ส่งข้อความ
                 </button>
             </form>
         </div>
     </section>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = 'กำลังส่ง...';
+            btn.disabled = true;
+
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+
+            try {
+                const res = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                if (res.ok) {
+                    alert('ส่งข้อความเรียบร้อย! เจ้าหน้าที่จะติดต่อกลับโดยเร็วที่สุด');
+                    e.target.reset();
+                } else {
+                    alert('เกิดข้อผิดพลาดในการส่งข้อความ กรุณาลองใหม่');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้');
+            } finally {
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }
+        });
+    </script>
 
     <!-- Map Section -->
     <section class="container mb-4">
@@ -160,19 +246,30 @@
             <div class="footer-col">
                 <h4>Megger Thailand</h4>
                 <p style="color:rgba(255,255,255,0.7)">ผู้นำด้านเครื่องมือวัดและทดสอบไฟฟ้าแรงสูงครบวงจร</p>
+                <div class="d-flex gap-sm mt-3" style="align-items:center;">
+                    <a href="#" style="color:white;"><i class="fab fa-facebook fa-lg"></i></a>
+                    <a href="https://lin.ee/uC7cOCh" target="_blank" style="display:inline-flex; align-items:center;">
+                        <img src="https://scdn.line-apps.com/n/line_add_friends/btn/th.png" alt="เพิ่มเพื่อน"
+                            height="28" border="0">
+                    </a>
+                    <a href="#" style="color:white;"><i class="fab fa-youtube fa-lg"></i></a>
+                </div>
             </div>
             <div class="footer-col">
                 <h4>เมนูลัด</h4>
                 <ul>
                     <li><a href="about.html">เกี่ยวกับเรา</a></li>
                     <li><a href="contact.html">ติดต่อเรา</a></li>
+                    <li><a href="privacy.html">นโยบายความเป็นส่วนตัว</a></li>
+                    <li><a href="terms.html">ข้อกำหนดการใช้งาน</a></li>
                 </ul>
             </div>
             <div class="footer-col">
                 <h4>บริการลูกค้า</h4>
                 <ul>
                     <li><a href="#">แจ้งซ่อมสินค้า</a></li>
-                    <li><a href="#">ดาวน์โหลด Software</a></li>
+                    <li><a href="contact.html">ติดต่อเรา</a></li>
+                    <li><a href="javascript:manageCookiePreferences()">จัดการคุกกี้</a></li>
                 </ul>
             </div>
             <div class="footer-col">
@@ -186,6 +283,106 @@
         </div>
     </footer>
 
+    <!-- Cookie Consent Banner -->
+    <div id="cookieConsentBanner" class="cookie-consent-banner">
+        <div class="cookie-consent-content">
+            <div class="cookie-consent-text">
+                <h3><i class="fas fa-cookie-bite"></i> เราใช้คุกกี้</h3>
+                <p>เราใช้คุกกี้เพื่อปรับปรุงประสบการณ์การใช้งานของคุณ วิเคราะห์การเข้าชม และแสดงเนื้อหาที่เหมาะสม
+                    การใช้งานเว็บไซต์ต่อถือว่าคุณยอมรับ
+                    <a href="privacy.html">นโยบายความเป็นส่วนตัว</a> และ
+                    <a href="terms.html">ข้อกำหนดการใช้งาน</a> ของเรา
+                </p>
+            </div>
+            <div class="cookie-consent-actions">
+                <button id="acceptAllCookies" class="cookie-btn cookie-btn-accept">
+                    <i class="fas fa-check"></i> ยอมรับทั้งหมด
+                </button>
+                <button id="cookieSettings" class="cookie-btn cookie-btn-settings">
+                    <i class="fas fa-cog"></i> ตั้งค่า
+                </button>
+                <button id="declineAllCookies" class="cookie-btn cookie-btn-decline">
+                    ปฏิเสธ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Settings Modal -->
+    <div id="cookieSettingsModal" class="cookie-settings-modal">
+        <div class="cookie-settings-content">
+            <div class="cookie-settings-header">
+                <h2><i class="fas fa-cookie-bite"></i> การตั้งค่าคุกกี้</h2>
+                <button id="closeSettings" class="cookie-settings-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="cookie-settings-body">
+                <p style="margin-bottom: 1.5rem; color: var(--text-muted);">
+                    เลือกประเภทคุกกี้ที่คุณต้องการอนุญาต คุกกี้บางประเภทจำเป็นสำหรับการทำงานของเว็บไซต์
+                </p>
+                <div class="cookie-category">
+                    <div class="cookie-category-header">
+                        <h3><i class="fas fa-shield-alt"></i> คุกกี้ที่จำเป็น</h3>
+                        <label class="cookie-toggle">
+                            <input type="checkbox" checked disabled>
+                            <span class="cookie-toggle-slider"></span>
+                        </label>
+                    </div>
+                    <p class="cookie-category-description">
+                        คุกกี้เหล่านี้จำเป็นสำหรับการทำงานพื้นฐานของเว็บไซต์ ไม่สามารถปิดการใช้งานได้
+                    </p>
+                </div>
+                <div class="cookie-category">
+                    <div class="cookie-category-header">
+                        <h3><i class="fas fa-chart-line"></i> คุกกี้เพื่อการวิเคราะห์</h3>
+                        <label class="cookie-toggle">
+                            <input type="checkbox" id="analyticsCookies">
+                            <span class="cookie-toggle-slider"></span>
+                        </label>
+                    </div>
+                    <p class="cookie-category-description">
+                        ช่วยให้เราเข้าใจว่าผู้เยี่ยมชมใช้งานเว็บไซต์อย่างไร เช่น Google Analytics
+                    </p>
+                </div>
+                <div class="cookie-category">
+                    <div class="cookie-category-header">
+                        <h3><i class="fas fa-bullhorn"></i> คุกกี้เพื่อการตลาด</h3>
+                        <label class="cookie-toggle">
+                            <input type="checkbox" id="marketingCookies">
+                            <span class="cookie-toggle-slider"></span>
+                        </label>
+                    </div>
+                    <p class="cookie-category-description">
+                        ใช้เพื่อแสดงโฆษณาที่เกี่ยวข้องกับความสนใจของคุณ
+                    </p>
+                </div>
+                <div class="cookie-category">
+                    <div class="cookie-category-header">
+                        <h3><i class="fas fa-sliders-h"></i> คุกกี้เพื่อการตั้งค่า</h3>
+                        <label class="cookie-toggle">
+                            <input type="checkbox" id="preferencesCookies">
+                            <span class="cookie-toggle-slider"></span>
+                        </label>
+                    </div>
+                    <p class="cookie-category-description">
+                        จดจำการตั้งค่าของคุณ เช่น ภาษาที่เลือก
+                    </p>
+                </div>
+            </div>
+            <div class="cookie-settings-footer">
+                <button id="savePreferences" class="btn btn-primary">
+                    <i class="fas fa-save"></i> บันทึกการตั้งค่า
+                </button>
+                <button class="btn btn-outline" onclick="window.cookieConsent.acceptAll()">
+                    <i class="fas fa-check"></i> ยอมรับทั้งหมด
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/cookie-consent.js"></script>
+    <script src="scripts/main.js"></script>
 </body>
 
 </html>

@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Megger Thailand</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 2rem;
+            padding: 2rem 0;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .admin-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .admin-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.1);
+        }
+
+        .product-table-wrapper {
+            background: white;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .product-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .product-table th {
+            background: #f8f9fa;
+            padding: 1rem 1.5rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--secondary-color);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .product-table td {
+            padding: 1rem 1.5rem;
+            vertical-align: middle;
+            border-bottom: 1px solid #eee;
+        }
+
+        .product-table tr:hover {
+            background-color: #fcfcfc;
+        }
+
+        .product-thumbnail {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            border-radius: 4px;
+            background: #fff;
+            border: 1px solid #eee;
+            padding: 2px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: #e3fcef;
+            color: #00a854;
+        }
+
+        .btn-sm {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.85rem;
+        }
+
+        .btn-danger {
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+        }
+
+        .btn-danger:hover {
+            background: #fecaca;
+            color: #b91c1c;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="logo">
+                <i class="fas fa-bolt" style="color:var(--primary-color)"></i> MEGGER <span>ADMIN</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" style="color:var(--text-muted)">
+                    <i class="fas fa-arrow-left"></i> กลับหน้าหลัก
+                </a>
+                <button onclick="logout()"
+                    style="background:#fee; color:#c00; border:none; padding:0.5rem 1rem; border-radius:4px; cursor:pointer; font-weight:600; margin-left:1rem;">
+                    <i class="fas fa-sign-out-alt"></i> ออกจากระบบ
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container admin-layout">
+
+        <!-- Sidebar / Add Form -->
+        <aside class="admin-card">
+            <h2 style="margin-bottom:1.5rem; font-size:1.25rem; display:flex; align-items:center; gap:0.5rem;">
+                <i class="fas fa-plus-circle" style="color:var(--primary-color)"></i> เพิ่มสินค้าใหม่
+            </h2>
+
+            <form id="addProductForm">
+                <div class="form-group">
+                    <label>ชื่อสินค้า</label>
+                    <input type="text" name="name" class="form-control" required placeholder="Ex. MIT515 Analysis">
+                </div>
+
+                <div class="form-group">
+                    <label>หมวดหมู่</label>
+                    <select name="category" class="form-control" required>
+                        <option value="">เลือกหมวดหมู่...</option>
+                        <option value="Insulation Testing">Insulation Testing</option>
+                        <option value="Cable Fault">Cable Fault Locators</option>
+                        <option value="Circuit Breaker">Circuit Breaker Test</option>
+                        <option value="Relay Protection">Relay Protection</option>
+                        <option value="Transformer Testing">Transformer Testing</option>
+                        <option value="Low Resistance">Low Resistance Ohmmeters</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>รายละเอียด</label>
+                    <textarea name="description" class="form-control" rows="3"
+                        placeholder="คุณสมบัติเด่น..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>รูปภาพสินค้า</label>
+                    <div
+                        style="border: 2px dashed #ddd; padding: 1rem; text-align: center; border-radius: var(--radius-sm);">
+                        <input type="file" name="image" accept="image/*" style="width: 100%;">
+                        <small style="display:block; margin-top:0.5rem; color:var(--text-muted)">รองรับ JPG, PNG (Max
+                            2MB)</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Datasheet (PDF)</label>
+                    <div
+                        style="border: 2px dashed #ddd; padding: 1rem; text-align: center; border-radius: var(--radius-sm); background:#f8f9fa;">
+                        <input type="file" name="datasheet" accept="application/pdf" style="width: 100%;">
+                        <small style="display:block; margin-top:0.5rem; color:var(--text-muted)">ไฟล์ PDF
+                            เท่านั้น</small>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width:100%">
+                    <i class="fas fa-save"></i> บันทึกข้อมูล
+                </button>
+            </form>
+        </aside>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Tabs -->
+            <div style="margin-bottom: 2rem; border-bottom: 1px solid #ddd; display: flex; gap: 1rem;">
+                <button class="tab-btn active" onclick="switchTab('products')" id="tab-products"
+                    style="padding: 1rem; background: none; border: none; font-weight: 600; cursor: pointer; border-bottom: 3px solid var(--primary-color);">Products</button>
+                <button class="tab-btn" onclick="switchTab('portfolio')" id="tab-portfolio"
+                    style="padding: 1rem; background: none; border: none; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; color: #999;">Portfolio</button>
+                <button class="tab-btn" onclick="switchTab('blogs')" id="tab-blogs"
+                    style="padding: 1rem; background: none; border: none; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; color: #999;">News
+                    / Blog</button>
+            </div>
+
+            <!-- PRODUCT SECTION -->
+            <div id="section-products">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                    <h2 style="font-size:1.5rem;">Inventory Management</h2>
+                    <div style="color:var(--text-muted); font-size:0.9rem;">
+                        <i class="fas fa-box"></i> <span id="productCount">0</span> รายการ
+                    </div>
+                </div>
+
+                <div class="product-table-wrapper">
+                    <table class="product-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 80px;">รูปภาพ</th>
+                                <th>ข้อมูลสินค้า</th>
+                                <th>หมวดหมู่</th>
+                                <th>สถานะ</th>
+                                <th style="text-align:right">จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productTableBody">
+                            <!-- JS Injected -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PORTFOLIO SECTION -->
+            <div id="section-portfolio" style="display: none;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                    <div>
+                        <h2 style="font-size:1.5rem;">Portfolio Management</h2>
+                        <p style="color:#666; font-size:0.9rem">Add items to "Proven Track Record"</p>
+                    </div>
+                </div>
+
+                <!-- Add Portfolio Form -->
+                <div
+                    style="background:#f8f9fa; padding:1.5rem; border-radius:8px; margin-bottom:2rem; border:1px solid #eee;">
+                    <h3 style="margin-bottom:1rem; font-size:1.1rem;">เพิ่ม Portfolio ใหม่</h3>
+                    <form id="addPortfolioForm" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label>ชื่อโปรเจค (Title)</label>
+                            <input type="text" name="title" class="form-control" placeholder="Ex. Solar Farm 500MW"
+                                required>
+                        </div>
+
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                            <div class="form-group">
+                                <label>ชื่อลูกค้า (Client)</label>
+                                <input type="text" name="client" class="form-control" placeholder="Ex. EGAT" required>
+                            </div>
+                            <div class="form-group">
+                                <label>หมวดหมู่ (Category)</label>
+                                <input type="text" name="category" class="form-control" placeholder="Ex. Solar Farm"
+                                    required>
+                            </div>
+                        </div>
+
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                            <div class="form-group">
+                                <label>สถานะ (Status Label)</label>
+                                <select name="statusClass" class="form-control">
+                                    <option value="status-success">Green (Success)</option>
+                                    <option value="status-warning">Orange (Warning)</option>
+                                    <option value="status-info">Blue (Info)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>ปีที่เสร็จ (Year)</label>
+                                <input type="number" name="completionYear" class="form-control" placeholder="2024"
+                                    min="2000" max="2030">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>รายละเอียด (Description)</label>
+                            <textarea name="description" class="form-control" placeholder="รายละเอียดโปรเจค..." required
+                                rows="3"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>รูปภาพ (Image)</label>
+                            <div
+                                style="border: 2px dashed #ddd; padding: 1rem; text-align: center; border-radius: 4px;">
+                                <input type="file" name="image" accept="image/*" style="width: 100%;">
+                                <small style="display:block; margin-top:0.5rem; color:#999">รองรับ JPG, PNG (Max
+                                    2MB)</small>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width:100%">
+                            <i class="fas fa-plus"></i> เพิ่ม Portfolio
+                        </button>
+                    </form>
+                </div>
+
+                <div class="product-table-wrapper">
+                    <table class="product-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 80px;">รูปภาพ</th>
+                                <th>โปรเจค</th>
+                                <th>ลูกค้า</th>
+                                <th>หมวดหมู่</th>
+                                <th style="width: 80px;">ปี</th>
+                                <th style="text-align:right; width: 120px;">จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="portfolioTableBody">
+                            <!-- JS Injected -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- BLOG SECTION -->
+            <div id="section-blogs" style="display: none;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                    <div>
+                        <h2 style="font-size:1.5rem;">Blog & News Management</h2>
+                        <p style="color:#666; font-size:0.9rem">Manage news articles and updates</p>
+                    </div>
+                </div>
+
+                <!-- Add Blog Form -->
+                <div
+                    style="background:#f8f9fa; padding:1.5rem; border-radius:8px; margin-bottom:2rem; border:1px solid #eee;">
+                    <h3 style="margin-bottom:1rem; font-size:1.1rem;">เขียนบทความใหม่</h3>
+                    <form id="addBlogForm" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label>หัวข้อข่าว (Title)</label>
+                            <input type="text" name="title" class="form-control" placeholder="หัวข้อข่าว..." required>
+                        </div>
+
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                            <div class="form-group">
+                                <label>ผู้เขียน (Author)</label>
+                                <input type="text" name="author" class="form-control" value="Megger Admin" required>
+                            </div>
+                            <div class="form-group">
+                                <label>รูปภาพปก (Cover Image)</label>
+                                <input type="file" name="image" accept="image/*" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>เนื้อหา (Content)</label>
+                            <textarea name="content" class="form-control" rows="10"
+                                placeholder="เขียนเนื้อหาข่าวที่นี่ (รองรับ HTML)..." required></textarea>
+                            <small style="color:#999">Tip: สามารถใช้ HTML tags เช่น &lt;p&gt;, &lt;strong&gt;,
+                                &lt;ul&gt; ได้</small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width:100%">
+                            <i class="fas fa-paper-plane"></i> เผยแพร่บทความ
+                        </button>
+                    </form>
+                </div>
+
+                <div class="product-table-wrapper">
+                    <table class="product-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 80px;">IMG</th>
+                                <th>หัวข้อข่าว</th>
+                                <th>วันที่</th>
+                                <th>ผู้เขียน</th>
+                                <th style="text-align:right">จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="blogTableBody">
+                            <!-- JS Injected -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="scripts/portfolio-data.js"></script>
+
+    <script>
+        // ==========================================
+        // AUTHENTICATION CHECK
+        // ==========================================
+        async function checkAuthentication() {
+            try {
+                const response = await fetch('/api/check-auth');
+                const data = await response.json();
+
+                if (!data.authenticated) {
+                    // Not authenticated, redirect to login
+                    window.location.href = '/login.html';
+                }
+            } catch (error) {
+                console.error('Auth check error:', error);
+                // On error, redirect to login for safety
+                window.location.href = '/login.html';
+            }
+        }
+
+        // Logout function
+        async function logout() {
+            if (!confirm('ต้องการออกจากระบบหรือไม่?')) return;
+
+            try {
+                const response = await fetch('/api/logout', { method: 'POST' });
+                if (response.ok) {
+                    window.location.href = '/login.html';
+                } else {
+                    alert('เกิดข้อผิดพลาดในการออกจากระบบ');
+                }
+            } catch (error) {
+                console.error('Logout error:', error);
+                alert('เกิดข้อผิดพลาดในการเชื่อมต่อ');
+            }
+        }
+
+        // Check authentication on page load
+        checkAuthentication();
+
+        // TAB SWITCHING
+        function switchTab(tabName) {
+            // UI
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.style.borderBottomColor = 'transparent';
+                b.style.color = '#999';
+                b.classList.remove('active');
+            });
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.style.borderBottomColor = 'var(--primary-color)';
+            activeBtn.style.color = 'inherit'; // Changed from 'var(--text-main)' to 'inherit' to match original behavior
+            activeBtn.classList.add('active');
+
+            // Sections
+            document.getElementById('section-products').style.display = 'none';
+            document.getElementById('section-portfolio').style.display = 'none';
+            document.getElementById('section-blogs').style.display = 'none';
+            document.getElementById(`section-${tabName}`).style.display = 'block';
+        }
+
+        // ==========================================
+        // PRODUCT MANAGEMENT (SERVER API)
+        // ==========================================
+        const productTableBody = document.getElementById('productTableBody');
+        const productCount = document.getElementById('productCount');
+
+        const API_BASE = 'http://localhost:3000';
+
+        async function loadProducts() {
+            try {
+                const res = await fetch(`${API_BASE}/api/products`);
+                if (!res.ok) throw new Error('Failed to fetch');
+                const products = await res.json();
+                window.allProducts = products; // Store globally for edit modal
+                renderProducts(products);
+            } catch (err) {
+                console.error(err);
+                productTableBody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:red;">Connection Error: Ensure Server is running! (npm start)</td></tr>';
+            }
+        }
+
+        function renderProducts(products) {
+            productTableBody.innerHTML = '';
+            productCount.innerText = products.length;
+
+            if (products.length === 0) {
+                productTableBody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:3rem;"><p style="color:#999">No products found</p></td></tr>`;
+                return;
+            }
+
+            products.forEach(p => {
+                const tr = document.createElement('tr');
+
+                // Image Handling
+                let imgHtml = '<div class="product-thumbnail" style="background:#eee; display:flex; align-items:center; justify-content:center;"><i class="fas fa-bolt" style="color:#ccc"></i></div>';
+                if (p.image && p.image !== 'no-photo.jpg') {
+                    const imgSrc = p.image.startsWith('http') ? p.image : `${API_BASE}/${p.image}`;
+                    imgHtml = `<img src="${imgSrc}" class="product-thumbnail">`;
+                }
+
+                // ID handling (MongoDB _id)
+                const pId = p._id || p.id;
+
+                // Safe JSON for onclick
+                const pJson = encodeURIComponent(JSON.stringify(p));
+
+                tr.innerHTML = `
+                    <td>${imgHtml}</td>
+                    <td>
+                        <div style="font-weight:600;">${p.name}</div>
+                        <div style="font-size:0.8rem; color:#666;">ID: ${pId}</div>
+                    </td>
+                    <td><span style="font-size:0.9rem">${p.category}</span></td>
+                    <td><span class="status-badge">In Stock</span></td>
+                    <td style="text-align:right;">
+                        <button onclick="openEditModal('${pId}')" class="btn-sm" style="border:1px solid #ddd; background:white; color:#666; cursor:pointer; margin-right:0.5rem;"><i class="fas fa-edit"></i></button>
+                        <button onclick="deleteProduct('${pId}')" class="btn-sm btn-danger" style="cursor:pointer;"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                productTableBody.appendChild(tr);
+            });
+        }
+
+        async function deleteProduct(id) {
+            if (!confirm('ยืนยันการลบสินค้านี้?')) return;
+
+            try {
+                const res = await fetch(`/api/products/${id}`, { method: 'DELETE' });
+                if (res.ok) {
+                    loadProducts(); // Reload table
+                } else {
+                    alert('Error deleting product');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Connection Error');
+            }
+        }
+
+        // Add Product Form
+        document.getElementById('addProductForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = 'Saving...';
+            btn.disabled = true;
+
+            const formData = new FormData(e.target);
+
+            try {
+                const res = await fetch(`${API_BASE}/api/products`, {
+                    method: 'POST',
+                    body: formData // Fetch handles Content-Type for FormData automatically
+                });
+
+                if (res.ok) {
+                    alert('เพิ่มสินค้าเรียบร้อย!');
+                    e.target.reset();
+                    loadProducts();
+                } else {
+                    const data = await res.json();
+                    alert('Error: ' + (data.error || 'Server Error'));
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Connection Error: Is the server running?');
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        });
+
+        // ==========================================
+        // PORTFOLIO MANAGEMENT (SERVER API)
+        // ==========================================
+        const portfolioTableBody = document.getElementById('portfolioTableBody');
+
+        async function loadPortfolios() {
+            try {
+                const res = await fetch(`${API_BASE}/api/portfolios`);
+                if (!res.ok) throw new Error('Failed to fetch');
+                const portfolios = await res.json();
+                window.allPortfolios = portfolios; // Store globally for edit modal
+                renderPortfolios(portfolios);
+            } catch (err) {
+                console.error(err);
+                portfolioTableBody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:red;">Connection Error: Ensure Server is running!</td></tr>';
+            }
+        }
+
+        function renderPortfolios(portfolios) {
+            portfolioTableBody.innerHTML = '';
+
+            if (portfolios.length === 0) {
+                portfolioTableBody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:3rem;"><p style="color:#999">No portfolio items found</p></td></tr>`;
+                return;
+            }
+
+            portfolios.forEach(p => {
+                const tr = document.createElement('tr');
+
+                // Image Handling
+                let imgHtml = '<div style="width:48px; height:48px; background:#eee; display:flex; align-items:center; justify-content:center; border-radius:4px;"><i class="fas fa-image" style="color:#ccc"></i></div>';
+                if (p.image && p.image !== 'no-photo.jpg') {
+                    const imgSrc = p.image.startsWith('http') ? p.image : `${API_BASE}/${p.image}`;
+                    imgHtml = `<img src="${imgSrc}" style="width:48px; height:48px; object-fit:cover; border-radius:4px;">`;
+                }
+
+                const pId = p._id || p.id;
+
+                tr.innerHTML = `
+                    <td>${imgHtml}</td>
+                    <td>
+                        <div style="font-weight:600;">${p.title}</div>
+                        <div style="font-size:0.8rem; color:#666;">ID: ${pId}</div>
+                    </td>
+                    <td><span style="font-size:0.9rem">${p.client || '-'}</span></td>
+                    <td><span style="font-size:0.9rem">${p.category}</span></td>
+                    <td><span style="font-size:0.9rem">${p.completionYear || '-'}</span></td>
+                    <td style="text-align:right;">
+                        <button onclick="openEditPortfolioModal('${pId}')" class="btn-sm" style="border:1px solid #ddd; background:white; color:#666; cursor:pointer; margin-right:0.5rem;"><i class="fas fa-edit"></i></button>
+                        <button onclick="deletePortfolio('${pId}')" class="btn-sm btn-danger" style="cursor:pointer;"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                portfolioTableBody.appendChild(tr);
+            });
+        }
+
+        async function deletePortfolio(id) {
+            if (!confirm('ยืนยันการลบ Portfolio นี้?')) return;
+
+            try {
+                const res = await fetch(`${API_BASE}/api/portfolios/${id}`, { method: 'DELETE' });
+                if (res.ok) {
+                    loadPortfolios(); // Reload table
+                } else {
+                    alert('Error deleting portfolio');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Connection Error');
+            }
+        }
+
+        // Add Portfolio Form
+        document.getElementById('addPortfolioForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+            btn.disabled = true;
+
+            const formData = new FormData(e.target);
+
+            try {
+                const res = await fetch(`${API_BASE}/api/portfolios`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (res.ok) {
+                    alert('เพิ่ม Portfolio เรียบร้อย!');
+                    e.target.reset();
+                    loadPortfolios();
+                } else {
+                    const data = await res.json();
+                    alert('Error: ' + (data.error || 'Server Error'));
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Connection Error: Is the server running?');
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        });
+
+        // ==========================================
+        // BLOG MANAGEMENT (SERVER API)
+        // ==========================================
+        const blogTableBody = document.getElementById('blogTableBody');
+
+        async function loadBlogs() {
+            try {
+                const res = await fetch(`${API_BASE}/api/blogs`);
+                if (!res.ok) throw new Error('Failed to fetch');
+                const blogs = await res.json();
+                window.allBlogs = blogs; // Store globally
+                renderBlogs(blogs);
+            } catch (err) {
+                console.error(err);
+                blogTableBody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:red;">Connection Error</td></tr>';
+            }
+        }
+
+        function renderBlogs(blogs) {
+            blogTableBody.innerHTML = '';
+
+            if (blogs.length === 0) {
+                blogTableBody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:3rem;"><p style="color:#999">No blog posts found</p></td></tr>`;
+                return;
+            }
+
+            blogs.forEach(b => {
+                const tr = document.createElement('tr');
+
+                let imgHtml = '<div style="width:48px; height:48px; background:#eee; display:flex; align-items:center; justify-content:center; border-radius:4px;"><i class="fas fa-newspaper" style="color:#ccc"></i></div>';
+                if (b.image && b.image !== 'no-photo.jpg') {
+                    const imgSrc = b.image.startsWith('http') ? b.image : `${API_BASE}/${b.image}`;
+                    imgHtml = `<img src="${imgSrc}" style="width:48px; height:48px; object-fit:cover; border-radius:4px;">`;
+                }
+
+                const date = new Date(b.createdAt).toLocaleDateString();
+
+                tr.innerHTML = `
+                    <td>${imgHtml}</td>
+                    <td>
+                        <div style="font-weight:600;">${b.title}</div>
+                        <div style="font-size:0.8rem; color:#666;">Slug: ${b.slug}</div>
+                    </td>
+                    <td>${date}</td>
+                    <td>${b.author}</td>
+                    <td style="text-align:right;">
+                        <button onclick="openEditBlogModal('${b._id}')" class="btn-sm" style="border:1px solid #ddd; background:white; color:#666; cursor:pointer; margin-right:0.5rem;"><i class="fas fa-edit"></i></button>
+                        <button onclick="deleteBlog('${b._id}')" class="btn-sm btn-danger" style="cursor:pointer;"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                blogTableBody.appendChild(tr);
+            });
+        }
+
+        async function deleteBlog(id) {
+            if (!confirm('ยืนยันการลบข่าวนี้?')) return;
+            try {
+                const res = await fetch(`${API_BASE}/api/blogs/${id}`, { method: 'DELETE' });
+                if (res.ok) loadBlogs();
+                else alert('Error deleting blog');
+            } catch (err) { alert('Connection Error'); }
+        }
+
+        // Add Blog Form
+        document.getElementById('addBlogForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            try {
+                const res = await fetch(`${API_BASE}/api/blogs`, { method: 'POST', body: formData });
+                if (res.ok) {
+                    alert('Published!');
+                    e.target.reset();
+                    loadBlogs();
+                } else {
+                    const data = await res.json();
+                    alert('Error: ' + data.error);
+                }
+            } catch (err) { alert('Connection Error'); }
+        });
+    </script>
+
+    <!-- EDIT PRODUCT MODAL -->
+    <div id="editProductModal" class="modal"
+        style="display:none; position:fixed; z-index:9999; left:0; top:0; width:100%; height:100%; overflow:auto; background-color:rgba(0,0,0,0.5);">
+        <div class="modal-content"
+            style="background:#fefefe; margin:5% auto; padding:2rem; border:1px solid #888; width:90%; max-width:600px; border-radius:8px;">
+            <span class="close-modal" onclick="document.getElementById('editProductModal').style.display='none'"
+                style="color:#aaa; float:right; font-size:28px; font-weight:bold; cursor:pointer;">&times;</span>
+            <h2 style="margin-bottom:1.5rem; border-bottom:1px solid #eee; padding-bottom:1rem;">Edit Product</h2>
+
+            <form id="editProductForm" style="display:flex; flex-direction:column; gap:1.2rem;">
+                <input type="hidden" name="id" id="editProductId">
+
+                <div class="form-group">
+                    <label style="font-weight:600; display:block; margin-bottom:0.5rem;">Product Name</label>
+                    <input type="text" name="name" id="editProductName" class="form-control" required
+                        style="width:100%; padding:0.8rem; border:1px solid #ddd; border-radius:4px;">
+                </div>
+
+                <div class="form-group">
+                    <label style="font-weight:600; display:block; margin-bottom:0.5rem;">Category</label>
+                    <select name="category" id="editProductCategory" class="form-control" required
+                        style="width:100%; padding:0.8rem; border:1px solid #ddd; border-radius:4px;">
+                        <option value="Insulation Testing">Insulation Testing</option>
+                        <option value="Cable Fault">Cable Fault</option>
+                        <option value="Circuit Breaker">Circuit Breaker Test</option>
+                        <option value="Transformer Testing">Transformer Testing</option>
+                        <option value="Low Resistance">Low Resistance Ohmmeters</option>
+                        <option value="Relay Protection">Relay Protection</option>
+                        <option value="General Electrical">General Electrical</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label style="font-weight:600; display:block; margin-bottom:0.5rem;">Description</label>
+                    <textarea name="description" id="editProductDescription" class="form-control" rows="4"
+                        style="width:100%; padding:0.8rem; border:1px solid #ddd; border-radius:4px;"></textarea>
+                </div>
+
+                <div class="form-group" style="padding:1rem; background:#f9f9f9; border-radius:4px;">
+                    <label style="font-weight:600; display:block; margin-bottom:0.5rem;">Update Image (Optional)</label>
+                    <input type="file" name="image" class="form-control" accept="image/*">
+                    <p style="color:#999; font-size:0.8rem; margin-top:0.5rem;">Leave empty to keep current image.</p>
+                </div>
+
+                <div style="display:flex; justify-content:flex-end; gap:1rem; margin-top:1rem;">
+                    <button type="button" onclick="document.getElementById('editProductModal').style.display='none'"
+                        class="btn"
+                        style="background:#eee; color:#333; padding:0.8rem 1.5rem; border:none; border-radius:4px; cursor:pointer;">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="padding:0.8rem 1.5rem; cursor:pointer;">Save
+                        Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- EDIT PORTFOLIO MODAL -->
+    <div id="editPortfolioModal" class="modal"
+        style="display:none; position:fixed; z-index:9999; left:0; top:0; width:100%; height:100%; overflow:auto; background-color:rgba(0,0,0,0.5);">
+        <div class="modal-content"
+            style="background:#fefefe; margin:5% auto; padding:2rem; border:1px solid #888; width:90%; max-width:600px; border-radius:8px;">
+            <span class="close-modal" onclick="document.getElementById('editPortfolioModal').style.display='none'"
+                style="color:#aaa; float:right; font-size:28px; font-weight:bold; cursor:pointer;">&times;</span>
+            <h2 style="margin-bottom:1.5rem; border-bottom:1px solid #eee; padding-bottom:1rem;">Edit Portfolio</h2>
+
+            <form id="editPortfolioForm" style="display:flex; flex-direction:column; gap:1.2rem;">
+                <input type="hidden" name="id" id="editPortfolioId">
+
+                <div class="form-group">
+                    <label>Project Title</label>
+                    <input type="text" name="title" id="editPortfolioTitle" class="form-control" required>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                    <div class="form-group">
+                        <label>Client</label>
+                        <input type="text" name="client" id="editPortfolioClient" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <input type="text" name="category" id="editPortfolioCategory" class="form-control" required>
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                    <div class="form-group">
+                        <label>Status Label</label>
+                        <select name="statusClass" id="editPortfolioStatus" class="form-control">
+                            <option value="status-success">Green</option>
+                            <option value="status-warning">Orange</option>
+                            <option value="status-info">Blue</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Year</label>
+                        <input type="number" name="completionYear" id="editPortfolioYear" class="form-control">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="description" id="editPortfolioDesc" class="form-control" rows="3"
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Change Image (Optional)</label>
+                    <input type="file" name="image" class="form-control" accept="image/*">
+                </div>
+
+                <div style="display:flex; justify-content:flex-end; gap:1rem; margin-top:1rem;">
+                    <button type="button" onclick="document.getElementById('editPortfolioModal').style.display='none'"
+                        class="btn"
+                        style="background:#eee; color:#333; padding:0.8rem 1.5rem; border:none; border-radius:4px; cursor:pointer;">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="padding:0.8rem 1.5rem; cursor:pointer;">Save
+                        Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- EDIT BLOG MODAL -->
+    <div id="editBlogModal" class="modal"
+        style="display:none; position:fixed; z-index:9999; left:0; top:0; width:100%; height:100%; overflow:auto; background-color:rgba(0,0,0,0.5);">
+        <div class="modal-content"
+            style="background:#fefefe; margin:5% auto; padding:2rem; border:1px solid #888; width:90%; max-width:800px; border-radius:8px;">
+            <span class="close-modal" onclick="document.getElementById('editBlogModal').style.display='none'"
+                style="color:#aaa; float:right; font-size:28px; font-weight:bold; cursor:pointer;">&times;</span>
+            <h2 style="margin-bottom:1.5rem; border-bottom:1px solid #eee; padding-bottom:1rem;">Edit News / Blog</h2>
+
+            <form id="editBlogForm" style="display:flex; flex-direction:column; gap:1.2rem;">
+                <input type="hidden" name="id" id="editBlogId">
+
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" name="title" id="editBlogTitle" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Author</label>
+                    <input type="text" name="author" id="editBlogAuthor" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Content</label>
+                    <textarea name="content" id="editBlogContent" class="form-control" rows="10" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Change Cover Image (Optional)</label>
+                    <input type="file" name="image" class="form-control" accept="image/*">
+                </div>
+
+                <div style="display:flex; justify-content:flex-end; gap:1rem; margin-top:1rem;">
+                    <button type="button" onclick="document.getElementById('editBlogModal').style.display='none'"
+                        class="btn"
+                        style="background:#eee; color:#333; padding:0.8rem 1.5rem; border:none; border-radius:4px; cursor:pointer;">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="padding:0.8rem 1.5rem; cursor:pointer;">Save
+                        Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // EDIT PRODUCT LOGIC
+        function openEditModal(id) {
+            try {
+                // Ensure allProducts exists
+                if (!window.allProducts) {
+                    console.error('No products loaded');
+                    return;
+                }
+
+                const p = window.allProducts.find(item => (item._id || item.id) === id);
+
+                if (!p) {
+                    console.error('Product not found for ID:', id);
+                    alert('Product not found!');
+                    return;
+                }
+
+                console.log('Editing:', p);
+
+                document.getElementById('editProductId').value = p._id || p.id;
+                document.getElementById('editProductName').value = p.name;
+                document.getElementById('editProductCategory').value = p.category;
+                document.getElementById('editProductDescription').value = p.description || '';
+
+                document.getElementById('editProductModal').style.display = 'block';
+            } catch (e) {
+                console.error('Error opening modal:', e);
+                alert('Error opening edit window');
+            }
+        }
+
+        document.getElementById('editProductForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            btn.innerText = 'Saving...';
+            btn.disabled = true;
+
+            const id = document.getElementById('editProductId').value;
+            const formData = new FormData(e.target);
+
+            try {
+                const res = await fetch(`${API_BASE}/api/products/${id}`, {
+                    method: 'PUT',
+                    body: formData
+                });
+
+                if (res.ok) {
+                    alert('Product updated successfully!');
+                    document.getElementById('editProductModal').style.display = 'none';
+                    loadProducts(); // Reload Grid
+                } else {
+                    const err = await res.json();
+                    alert('Error: ' + (err.error || 'Update failed'));
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Connection Error');
+            } finally {
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }
+        });
+
+        // EDIT PORTFOLIO LOGIC
+        function openEditPortfolioModal(id) {
+            const p = window.allPortfolios.find(item => (item._id || item.id) === id);
+            if (!p) return alert('Item not found');
+
+            document.getElementById('editPortfolioId').value = p._id || p.id;
+            document.getElementById('editPortfolioTitle').value = p.title;
+            document.getElementById('editPortfolioClient').value = p.client || '';
+            document.getElementById('editPortfolioCategory').value = p.category;
+            document.getElementById('editPortfolioStatus').value = p.statusClass;
+            document.getElementById('editPortfolioYear').value = p.completionYear || '';
+            document.getElementById('editPortfolioDesc').value = p.description;
+
+            document.getElementById('editPortfolioModal').style.display = 'block';
+        }
+
+        document.getElementById('editPortfolioForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('editPortfolioId').value;
+            const formData = new FormData(e.target);
+
+            try {
+                const res = await fetch(`${API_BASE}/api/portfolios/${id}`, { method: 'PUT', body: formData });
+                if (res.ok) {
+                    alert('Updated!');
+                    document.getElementById('editPortfolioModal').style.display = 'none';
+                    loadPortfolios();
+                } else {
+                    alert('Error updating');
+                }
+            } catch (e) { console.error(e); alert('Connection Error'); }
+        });
+
+        // EDIT BLOG LOGIC
+        function openEditBlogModal(id) {
+            const b = window.allBlogs.find(item => (item._id || item.id) === id);
+            if (!b) return alert('Item not found');
+
+            document.getElementById('editBlogId').value = b._id || b.id;
+            document.getElementById('editBlogTitle').value = b.title;
+            document.getElementById('editBlogAuthor').value = b.author;
+            document.getElementById('editBlogContent').value = b.content;
+
+            document.getElementById('editBlogModal').style.display = 'block';
+        }
+
+        document.getElementById('editBlogForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('editBlogId').value;
+            const formData = new FormData(e.target);
+
+            try {
+                const res = await fetch(`${API_BASE}/api/blogs/${id}`, { method: 'PUT', body: formData });
+                if (res.ok) {
+                    alert('Updated!');
+                    document.getElementById('editBlogModal').style.display = 'none';
+                    loadBlogs();
+                } else {
+                    alert('Error updating');
+                }
+            } catch (e) { console.error(e); alert('Connection Error'); }
+        });
+
+        // INIT
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProducts();
+            loadPortfolios();
+            loadBlogs();
+        });
+    </script>
+</body>
+
+</html>

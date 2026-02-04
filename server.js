@@ -1,153 +1,91 @@
 const express = require('express');
 const cors = require('cors');
 const bodyParser = require('body-parser');
-const multer = require('multer');
 const path = require('path');
-const fs = require('fs');
+const session = require('express-session');
+const helmet = require('helmet');
+const multer = require('multer');
 
 // Load env vars
 require('dotenv').config();
+
+const isProd = process.env.NODE_ENV === 'production';
 
 // Connect to Database
 const connectDB = require('./config/db');
 connectDB();
 
-const Product = require('./models/Product');
-
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// If deployed behind a reverse proxy (Render / Nginx / etc.)
+if (isProd) {
+    app.set('trust proxy', 1);
+}
+
 // Middleware
+app.use(helmet({
+    // CSP often blocks inline scripts/styles on simple static sites.
+    // Re-enable and tighten once you define a CSP for your assets.
+    contentSecurityPolicy: false,
+}));
+app.disable('x-powered-by');
 app.use(cors());
-app.use(bodyParser.json({ limit: '500mb' }));
-app.use(bodyParser.urlencoded({ limit: '500mb', extended: true }));
+app.use(bodyParser.json({ limit: '50mb' }));
+app.use(bodyParser.urlencoded({ limit: '50mb', extended: true }));
+
+// Health check (useful for Render)
+app.get('/health', (req, res) => {
+    res.status(200).json({ ok: true, uptime: process.uptime() });
+});
+
+// Session Configuration
+app.use(session({
+    name: 'sid',
+    secret: process.env.SESSION_SECRET || 'megger-secret-key',
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        secure: isProd, // HTTPS only in production
+        httpOnly: true,
+        sameSite: 'lax',
+        maxAge: 24 * 60 * 60 * 1000 // 24 hours
+    }
+}));
+
+// Static Files
 app.use(express.static('public'));
 app.use('/uploads', express.static('uploads'));
 
-// Storage Engine
-const storage = multer.diskStorage({
-    destination: './uploads/',
-    filename: function (req, file, cb) {
-        cb(null, file.fieldname + '-' + Date.now() + path.extname(file.originalname));
-    }
-});
-
-const upload = multer({
-    storage: storage,
-    limits: { fileSize: 500 * 1024 * 1024 }, // 500MB explicitly calculated
-});
-
 // -------------------------------------------------------------------
-// API ROUTES (MongoDB Version)
+// ROUTES
 // -------------------------------------------------------------------
 
-// GET All Products
-app.get('/api/products', async (req, res) => {
-    try {
-        const products = await Product.find().sort({ createdAt: -1 });
-        res.json(products);
-    } catch (err) {
-        res.status(500).json({ error: 'Server Error' });
-    }
+// Import Routes
+const authRoutes = require('./routes/authRoutes');
+const productRoutes = require('./routes/productRoutes');
+const blogRoutes = require('./routes/blogRoutes');
+const portfolioRoutes = require('./routes/portfolioRoutes');
+const seoRoutes = require('./routes/seoRoutes');
+const contactRoutes = require('./routes/contactRoutes');
+
+// API Routes
+app.use('/api', authRoutes);
+app.use('/api/products', productRoutes);
+app.use('/api/blogs', blogRoutes);
+app.use('/api/portfolios', portfolioRoutes);
+app.use('/api/contact', contactRoutes);
+
+// SEO & General Routes
+app.use('/', seoRoutes);
+
+// Static error pages (optional)
+app.use((req, res, next) => {
+    // If route not found, serve a friendly 404 page if it exists
+    res.status(404).sendFile(path.join(__dirname, 'public', '404.html'), (err) => {
+        if (err) return res.status(404).json({ error: 'Not Found' });
+    });
 });
-
-// GET Single Product
-app.get('/api/products/:id', async (req, res) => {
-    try {
-        const product = await Product.findById(req.params.id);
-        if (!product) return res.status(404).json({ error: 'Product not found' });
-        res.json(product);
-    } catch (err) {
-        res.status(500).json({ error: 'Server Error' });
-    }
-});
-
-// POST New Product
-app.post('/api/products', upload.fields([{ name: 'image', maxCount: 1 }, { name: 'datasheet', maxCount: 1 }]), async (req, res) => {
-    try {
-        const { name, category, description } = req.body;
-
-        // Handle Files
-        let imagePath = 'no-photo.jpg';
-        if (req.files['image']) {
-            imagePath = 'uploads/' + req.files['image'][0].filename;
-        }
-
-        let datasheetPath = null;
-        if (req.files['datasheet']) {
-            datasheetPath = req.files['datasheet'][0].filename;
-        }
-
-        const newProduct = await Product.create({
-            name,
-            category,
-            description,
-            image: imagePath,
-            datasheet: datasheetPath
-        });
-
-        res.status(201).json(newProduct);
-    } catch (err) {
-        console.error(err);
-        res.status(400).json({ error: 'Failed to create product' });
-    }
-});
-
-// DELETE Product
-app.delete('/api/products/:id', async (req, res) => {
-    try {
-        const product = await Product.findById(req.params.id);
-
-        if (!product) {
-            return res.status(404).json({ error: 'Product not found' });
-        }
-
-        await Product.findByIdAndDelete(req.params.id);
-        res.json({ message: 'Product removed' });
-    } catch (err) {
-        console.error(err);
-        res.status(500).json({ error: 'Server Error' });
-    }
-});
-
-// PUT Update Product
-app.put('/api/products/:id', upload.fields([{ name: 'image', maxCount: 1 }, { name: 'datasheet', maxCount: 1 }]), async (req, res) => {
-    try {
-        let product = await Product.findById(req.params.id);
-        if (!product) {
-            return res.status(404).json({ error: 'Product not found' });
-        }
-
-        const { name, category, description } = req.body;
-
-        // Update Text Fields
-        if (name) product.name = name;
-        if (category) product.category = category;
-        if (description) product.description = description;
-
-        // Update Files if uploaded
-        if (req.files['image']) {
-            // Optional: Delete old image if not default
-            product.image = 'uploads/' + req.files['image'][0].filename;
-        }
-
-        if (req.files['datasheet']) {
-            product.datasheet = req.files['datasheet'][0].filename;
-        }
-
-        const updatedProduct = await product.save();
-        res.json(updatedProduct);
-    } catch (err) {
-        console.error(err);
-        res.status(500).json({ error: 'Server Error' });
-    }
-});
-
-// Ensure Uploads Directory Exists
-if (!fs.existsSync('./uploads')) {
-    fs.mkdirSync('./uploads');
-    console.log('Created uploads directory');
-}
 
 // Global Error Handler
 app.use((err, req, res, next) => {
@@ -156,7 +94,10 @@ app.use((err, req, res, next) => {
         return res.status(400).json({ error: err.message });
     }
     if (err) {
-        return res.status(500).json({ error: err.message || 'Server Error' });
+        // Try serve a 500 page
+        return res.status(500).sendFile(path.join(__dirname, 'public', '500.html'), (sendErr) => {
+            if (sendErr) return res.status(500).json({ error: err.message || 'Server Error' });
+        });
     }
     next();
 });

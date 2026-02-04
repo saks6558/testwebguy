@@ -4,9 +4,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Product Details - Megger Thailand</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- Primary Meta Tags -->
+    <title id="meta-title">รายละเอียดสินค้า - Megger Thailand</title>
+    <meta name="title" id="meta-tag-title" content="รายละเอียดสินค้า - Megger Thailand">
+    <meta name="description" id="meta-description"
+        content="รายละเอียดครบถ้วนของเครื่องมือวัดและทดสอบไฟฟ้า Megger คุณสมบัติ ราคา และขอใบเสนอราคา">
+    <meta name="keywords" content="megger, product, สินค้า, เครื่องมือวัด">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="product">
+    <meta property="og:url" content="https://www.megger.co.th/product-detail.html">
+    <meta property="og:title" content="รายละเอียดสินค้า - Megger Thailand">
+    <meta property="og:description" content="รายละเอียดครบถ้วนของเครื่องมือวัด Megger">
+    <meta property="og:image" content="https://www.megger.co.th/images/og-product.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.megger.co.th/product-detail.html">
+    <meta property="twitter:title" content="รายละเอียดสินค้า | Megger Thailand">
+    <meta property="twitter:description" content="รายละเอียดครบถ้วนของเครื่องมือวัด Megger">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <!-- Canonical -->
+    <link rel="canonical" id="meta-canonical" href="https://www.megger.co.th/product-detail.html">
+
+    <!-- Stylesheets -->
     <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/utilities.css">
+    <link rel="stylesheet" href="styles/cookie-consent.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
     <style>
         .product-detail-layout {
             display: grid;
@@ -154,6 +192,15 @@
     </header>
 
     <!-- Dynamic Product Detail -->
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb" id="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">หน้าแรก</a></li>
+                <li class="breadcrumb-item"><a href="products.html">สินค้า</a></li>
+                <li class="breadcrumb-item active" aria-current="page">กำลังโหลด...</li>
+            </ol>
+        </nav>
+    </div>
     <section class="container product-detail-layout" id="productContainer">
         <div style="grid-column: 1/-1; text-align: center; padding:4rem;">
             <i class="fas fa-spinner fa-spin fa-3x" style="color:var(--secondary-color)"></i>
@@ -239,23 +286,30 @@
             <div class="footer-col">
                 <h4>Megger Thailand</h4>
                 <p style="color:#999; font-size:0.9rem;">ผู้นำด้านเครื่องมือวัดและทดสอบไฟฟ้าแรงสูงครบวงจร</p>
+                <div class="d-flex gap-sm mt-3" style="align-items:center;">
+                    <a href="#" style="color:white;"><i class="fab fa-facebook fa-lg"></i></a>
+                    <a href="https://lin.ee/uC7cOCh" target="_blank" style="display:inline-flex; align-items:center;">
+                        <img src="https://scdn.line-apps.com/n/line_add_friends/btn/th.png" alt="เพิ่มเพื่อน"
+                            height="28" border="0">
+                    </a>
+                    <a href="#" style="color:white;"><i class="fab fa-youtube fa-lg"></i></a>
+                </div>
             </div>
             <div class="footer-col">
-                <h4>สินค้า</h4>
+                <h4>เมนูลัด</h4>
                 <ul>
-                    <li><a href="#">Cable Fault Locators</a></li>
-                    <li><a href="#">Circuit Breaker Test</a></li>
-                    <li><a href="#">Insulation Testers</a></li>
-                    <li><a href="#">Low Resistance Ohmmeters</a></li>
+                    <li><a href="about.html">เกี่ยวกับเรา</a></li>
+                    <li><a href="contact.html">ติดต่อเรา</a></li>
+                    <li><a href="privacy.html">นโยบายความเป็นส่วนตัว</a></li>
+                    <li><a href="terms.html">ข้อกำหนดการใช้งาน</a></li>
                 </ul>
             </div>
             <div class="footer-col">
                 <h4>บริการลูกค้า</h4>
                 <ul>
                     <li><a href="#">แจ้งซ่อมสินค้า</a></li>
-                    <li><a href="#">ดาวน์โหลด Software</a></li>
-                    <li><a href="#">ตารางอบรมสัมมนา</a></li>
-                    <li><a href="#">ติดต่อเรา</a></li>
+                    <li><a href="contact.html">ติดต่อเรา</a></li>
+                    <li><a href="javascript:manageCookiePreferences()">จัดการคุกกี้</a></li>
                 </ul>
             </div>
             <div class="footer-col">
@@ -269,13 +323,120 @@
         </div>
     </footer>
 
+    <!-- Cookie Consent Banner -->
+    <div id="cookieConsentBanner" class="cookie-consent-banner">
+        <div class="cookie-consent-content">
+            <div class="cookie-consent-text">
+                <h3><i class="fas fa-cookie-bite"></i> เราใช้คุกกี้</h3>
+                <p>เราใช้คุกกี้เพื่อปรับปรุงประสบการณ์การใช้งานของคุณ วิเคราะห์การเข้าชม และแสดงเนื้อหาที่เหมาะสม
+                    การใช้งานเว็บไซต์ต่อถือว่าคุณยอมรับ
+                    <a href="privacy.html">นโยบายความเป็นส่วนตัว</a> และ
+                    <a href="terms.html">ข้อกำหนดการใช้งาน</a> ของเรา
+                </p>
+            </div>
+            <div class="cookie-consent-actions">
+                <button id="acceptAllCookies" class="cookie-btn cookie-btn-accept">
+                    <i class="fas fa-check"></i> ยอมรับทั้งหมด
+                </button>
+                <button id="cookieSettings" class="cookie-btn cookie-btn-settings">
+                    <i class="fas fa-cog"></i> ตั้งค่า
+                </button>
+                <button id="declineAllCookies" class="cookie-btn cookie-btn-decline">
+                    ปฏิเสธ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Settings Modal -->
+    <div id="cookieSettingsModal" class="cookie-settings-modal">
+        <div class="cookie-settings-content">
+            <div class="cookie-settings-header">
+                <h2><i class="fas fa-cookie-bite"></i> การตั้งค่าคุกกี้</h2>
+                <button id="closeSettings" class="cookie-settings-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="cookie-settings-body">
+                <p style="margin-bottom: 1.5rem; color: var(--text-muted);">
+                    เลือกประเภทคุกกี้ที่คุณต้องการอนุญาต คุกกี้บางประเภทจำเป็นสำหรับการทำงานของเว็บไซต์
+                </p>
+                <div class="cookie-category">
+                    <div class="cookie-category-header">
+                        <h3><i class="fas fa-shield-alt"></i> คุกกี้ที่จำเป็น</h3>
+                        <label class="cookie-toggle">
+                            <input type="checkbox" checked disabled>
+                            <span class="cookie-toggle-slider"></span>
+                        </label>
+                    </div>
+                    <p class="cookie-category-description">
+                        คุกกี้เหล่านี้จำเป็นสำหรับการทำงานพื้นฐานของเว็บไซต์ ไม่สามารถปิดการใช้งานได้
+                    </p>
+                </div>
+                <div class="cookie-category">
+                    <div class="cookie-category-header">
+                        <h3><i class="fas fa-chart-line"></i> คุกกี้เพื่อการวิเคราะห์</h3>
+                        <label class="cookie-toggle">
+                            <input type="checkbox" id="analyticsCookies">
+                            <span class="cookie-toggle-slider"></span>
+                        </label>
+                    </div>
+                    <p class="cookie-category-description">
+                        ช่วยให้เราเข้าใจว่าผู้เยี่ยมชมใช้งานเว็บไซต์อย่างไร เช่น Google Analytics
+                    </p>
+                </div>
+                <div class="cookie-category">
+                    <div class="cookie-category-header">
+                        <h3><i class="fas fa-bullhorn"></i> คุกกี้เพื่อการตลาด</h3>
+                        <label class="cookie-toggle">
+                            <input type="checkbox" id="marketingCookies">
+                            <span class="cookie-toggle-slider"></span>
+                        </label>
+                    </div>
+                    <p class="cookie-category-description">
+                        ใช้เพื่อแสดงโฆษณาที่เกี่ยวข้องกับความสนใจของคุณ
+                    </p>
+                </div>
+                <div class="cookie-category">
+                    <div class="cookie-category-header">
+                        <h3><i class="fas fa-sliders-h"></i> คุกกี้เพื่อการตั้งค่า</h3>
+                        <label class="cookie-toggle">
+                            <input type="checkbox" id="preferencesCookies">
+                            <span class="cookie-toggle-slider"></span>
+                        </label>
+                    </div>
+                    <p class="cookie-category-description">
+                        จดจำการตั้งค่าของคุณ เช่น ภาษาที่เลือก
+                    </p>
+                </div>
+            </div>
+            <div class="cookie-settings-footer">
+                <button id="savePreferences" class="btn btn-primary">
+                    <i class="fas fa-save"></i> บันทึกการตั้งค่า
+                </button>
+                <button class="btn btn-outline" onclick="window.cookieConsent.acceptAll()">
+                    <i class="fas fa-check"></i> ยอมรับทั้งหมด
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/cookie-consent.js"></script>
     <script src="scripts/main.js"></script>
     <script>
         // CLIENT_SIDE LOGIC (Now using API)
         document.addEventListener('DOMContentLoaded', async () => {
-            const API_BASE = 'http://localhost:3000';
+            const API_BASE = '';
             const params = new URLSearchParams(window.location.search);
-            const id = params.get('id');
+            let id = params.get('id');
+
+            // Fallback: Try to get ID from path if not in query param (for /product/:id)
+            if (!id) {
+                const pathParts = window.location.pathname.split('/');
+                if (pathParts.includes('product')) {
+                    id = pathParts[pathParts.indexOf('product') + 1];
+                }
+            }
 
             const container = document.getElementById('productContainer');
             const techSection = document.getElementById('techSpecs');
@@ -294,6 +455,14 @@
                 }
 
                 const product = await res.json();
+
+                // Update Breadcrumb
+                const breadcrumb = document.getElementById('breadcrumb');
+                breadcrumb.innerHTML = `
+                    <li class="breadcrumb-item"><a href="/index.html">หน้าแรก</a></li>
+                    <li class="breadcrumb-item"><a href="/products.html">สินค้า</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">${product.name}</li>
+                `;
 
                 // Render Product
                 const imagePath = (product.image && product.image !== 'no-photo.jpg')
@@ -327,8 +496,8 @@
                             <button onclick="openModal('quoteModal')" class="btn btn-primary" style="flex:1;">
                                 <i class="fas fa-file-invoice-dollar"></i> ขอใบเสนอราคา
                             </button>
-                            <a href="https://line.me/ti/p/~meggerth" target="_blank" class="btn btn-outline" style="flex:1; justify-content:center;">
-                                <i class="fab fa-line"></i> ปรึกษาผู้เชี่ยวชาญ
+                            <a href="https://lin.ee/uC7cOCh" target="_blank" class="btn btn-outline" style="flex:1; justify-content:center; gap:0.5rem; background:#00b900; color:white; border:none;">
+                                <i class="fab fa-line fa-lg"></i> ปรึกษาผู้เชี่ยวชาญ
                             </a>
                         </div>
                         

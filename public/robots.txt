@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://www.megger.co.th/sitemap.xml
+
+# Disallow admin and api routes
+Disallow: /admin
+Disallow: /api/
+Disallow: /login.html

@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: megger-thailand-web
+    env: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Set the following in the Render dashboard (do not commit secrets):
+      # - MONGO_URI
+      # - SESSION_SECRET
+      # - ADMIN_USERNAME
+      # - ADMIN_PASSWORD
+    disk:
+      name: uploads
+      mountPath: /opt/render/project/src/uploads
+      sizeGB: 1

@@ -5,7 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blog Post - Megger Thailand</title>
+    <!-- meta-tags-placeholder -->
     <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/cookie-consent.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         .blog-header {
@@ -74,6 +76,14 @@
     </header>
 
     <!-- Content Area -->
+    <div class="container" style="margin-top: 2rem;">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb" id="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">หน้าแรก</a></li>
+                <li class="breadcrumb-item active" aria-current="page">ข่าวสาร</li>
+            </ol>
+        </nav>
+    </div>
     <article id="article-container">
         <!-- Content injected by JS -->
         <div class="text-center" style="padding: 5rem;">Loading...</div>
@@ -85,6 +95,14 @@
             <div class="footer-col">
                 <h4>Megger Thailand</h4>
                 <p>ผู้นำด้านเครื่องมือวัดและทดสอบไฟฟ้าแรงสูงครบวงจร</p>
+                <div class="d-flex gap-sm mt-3" style="align-items:center;">
+                    <a href="#" style="color:white;"><i class="fab fa-facebook fa-lg"></i></a>
+                    <a href="https://lin.ee/uC7cOCh" target="_blank" style="display:inline-flex; align-items:center;">
+                        <img src="https://scdn.line-apps.com/n/line_add_friends/btn/th.png" alt="เพิ่มเพื่อน"
+                            height="28" border="0">
+                    </a>
+                    <a href="#" style="color:white;"><i class="fab fa-youtube fa-lg"></i></a>
+                </div>
             </div>
             <!-- ... (Standard Footer) ... -->
             <div class="footer-col">
@@ -97,46 +115,187 @@
         </div>
     </footer>
 
+    <!-- Cookie Consent Banner -->
+    <div id="cookieConsentBanner" class="cookie-consent-banner">
+        <div class="cookie-consent-content">
+            <div class="cookie-consent-text">
+                <h3><i class="fas fa-cookie-bite"></i> เราใช้คุกกี้</h3>
+                <p>เราใช้คุกกี้เพื่อปรับปรุงประสบการณ์การใช้งานของคุณ วิเคราะห์การเข้าชม และแสดงเนื้อหาที่เหมาะสม
+                    การใช้งานเว็บไซต์ต่อถือว่าคุณยอมรับ
+                    <a href="privacy.html">นโยบายความเป็นส่วนตัว</a> และ
+                    <a href="terms.html">ข้อกำหนดการใช้งาน</a> ของเรา
+                </p>
+            </div>
+            <div class="cookie-consent-actions">
+                <button id="acceptAllCookies" class="cookie-btn cookie-btn-accept">
+                    <i class="fas fa-check"></i> ยอมรับทั้งหมด
+                </button>
+                <button id="cookieSettings" class="cookie-btn cookie-btn-settings">
+                    <i class="fas fa-cog"></i> ตั้งค่า
+                </button>
+                <button id="declineAllCookies" class="cookie-btn cookie-btn-decline">
+                    ปฏิเสธ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Settings Modal -->
+    <div id="cookieSettingsModal" class="cookie-settings-modal">
+        <div class="cookie-settings-content">
+            <div class="cookie-settings-header">
+                <h2><i class="fas fa-cookie-bite"></i> การตั้งค่าคุกกี้</h2>
+                <button id="closeSettings" class="cookie-settings-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="cookie-settings-body">
+                <p style="margin-bottom: 1.5rem; color: var(--text-muted);">
+                    เลือกประเภทคุกกี้ที่คุณต้องการอนุญาต คุกกี้บางประเภทจำเป็นสำหรับการทำงานของเว็บไซต์
+                </p>
+                <div class="cookie-category">
+                    <div class="cookie-category-header">
+                        <h3><i class="fas fa-shield-alt"></i> คุกกี้ที่จำเป็น</h3>
+                        <label class="cookie-toggle">
+                            <input type="checkbox" checked disabled>
+                            <span class="cookie-toggle-slider"></span>
+                        </label>
+                    </div>
+                    <p class="cookie-category-description">
+                        คุกกี้เหล่านี้จำเป็นสำหรับการทำงานพื้นฐานของเว็บไซต์ ไม่สามารถปิดการใช้งานได้
+                    </p>
+                </div>
+                <div class="cookie-category">
+                    <div class="cookie-category-header">
+                        <h3><i class="fas fa-chart-line"></i> คุกกี้เพื่อการวิเคราะห์</h3>
+                        <label class="cookie-toggle">
+                            <input type="checkbox" id="analyticsCookies">
+                            <span class="cookie-toggle-slider"></span>
+                        </label>
+                    </div>
+                    <p class="cookie-category-description">
+                        ช่วยให้เราเข้าใจว่าผู้เยี่ยมชมใช้งานเว็บไซต์อย่างไร เช่น Google Analytics
+                    </p>
+                </div>
+                <div class="cookie-category">
+                    <div class="cookie-category-header">
+                        <h3><i class="fas fa-bullhorn"></i> คุกกี้เพื่อการตลาด</h3>
+                        <label class="cookie-toggle">
+                            <input type="checkbox" id="marketingCookies">
+                            <span class="cookie-toggle-slider"></span>
+                        </label>
+                    </div>
+                    <p class="cookie-category-description">
+                        ใช้เพื่อแสดงโฆษณาที่เกี่ยวข้องกับความสนใจของคุณ
+                    </p>
+                </div>
+                <div class="cookie-category">
+                    <div class="cookie-category-header">
+                        <h3><i class="fas fa-sliders-h"></i> คุกกี้เพื่อการตั้งค่า</h3>
+                        <label class="cookie-toggle">
+                            <input type="checkbox" id="preferencesCookies">
+                            <span class="cookie-toggle-slider"></span>
+                        </label>
+                    </div>
+                    <p class="cookie-category-description">
+                        จดจำการตั้งค่าของคุณ เช่น ภาษาที่เลือก
+                    </p>
+                </div>
+            </div>
+            <div class="cookie-settings-footer">
+                <button id="savePreferences" class="btn btn-primary">
+                    <i class="fas fa-save"></i> บันทึกการตั้งค่า
+                </button>
+                <button class="btn btn-outline" onclick="window.cookieConsent.acceptAll()">
+                    <i class="fas fa-check"></i> ยอมรับทั้งหมด
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/cookie-consent.js"></script>
     <script src="scripts/main.js"></script>
-    <script src="scripts/blog-data.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
+        const API_BASE = '';
+
+        document.addEventListener('DOMContentLoaded', async () => {
             const container = document.getElementById('article-container');
             const urlParams = new URLSearchParams(window.location.search);
-            const id = parseInt(urlParams.get('id'));
+            let id = urlParams.get('id');
 
-            const article = window.BlogData.find(a => a.id === id);
+            // Fallback: Get ID from path (/blog/:id)
+            if (!id) {
+                const pathParts = window.location.pathname.split('/');
+                if (pathParts.includes('blog')) {
+                    id = pathParts[pathParts.indexOf('blog') + 1];
+                }
+            }
 
-            if (!article) {
-                container.innerHTML = `
-                    <div class="container text-center" style="padding: 5rem;">
-                        <h2>ไม่พบขทความ</h2>
-                        <a href="index.html" class="btn btn-primary" style="margin-top:1rem;">กลับหน้าหลัก</a>
-                    </div>
-                `;
+            if (!id) {
+                showError('ไม่พบรหัสบทความ');
                 return;
             }
 
-            document.title = `${article.title} - Megger Thailand`;
+            try {
+                // Fetch Blog by ID (or Slug automatically handled by backend)
+                const res = await fetch(`${API_BASE}/api/blogs/${id}`);
 
-            container.innerHTML = `
-                <div class="blog-header">
-                    <div class="container">
-                        <div class="blog-meta">
-                            <i class="far fa-calendar"></i> ${article.date} | 
-                            <i class="far fa-user"></i> ${article.author}
-                        </div>
-                        <h1 style="max-width:900px;">${article.title}</h1>
+                if (!res.ok) {
+                    throw new Error('Blog not found');
+                }
+
+                const article = await res.json();
+                renderBlog(article);
+
+            } catch (err) {
+                console.error(err);
+                showError('ไม่พบบทความที่คุณต้องการ');
+            }
+
+            function showError(msg) {
+                container.innerHTML = `
+                    <div class="container text-center" style="padding: 5rem;">
+                        <h2>${msg}</h2>
+                        <a href="index.html" class="btn btn-primary" style="margin-top:1rem;">กลับหน้าหลัก</a>
                     </div>
-                </div>
-                <div class="container blog-content">
-                    <img src="${article.image}" alt="${article.title}" style="width:100%; height:auto; border-radius:10px; margin-bottom:2rem;">
-                    ${article.content}
-                    
-                    <hr style="margin: 3rem 0; border:0; border-top:1px solid #eee;">
-                    <a href="index.html" class="btn-text">&larr; กลับหน้าหลัก</a>
-                </div>
-            `;
+                `;
+            }
+
+            function renderBlog(article) {
+                // Update Breadcrumb
+                const bc = document.getElementById('breadcrumb');
+                bc.innerHTML = `
+                    <li class="breadcrumb-item"><a href="index.html">หน้าแรก</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">${article.title}</li>
+                `;
+
+                document.title = `${article.title} - Megger Thailand`;
+
+                const date = new Date(article.createdAt).toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
+
+                const imgHtml = (article.image && article.image !== 'no-photo.jpg')
+                    ? `<img src="${article.image.startsWith('http') ? article.image : `${API_BASE}/${article.image}`}" alt="${article.title}" style="width:100%; height:auto; border-radius:10px; margin-bottom:2rem; max-height:500px; object-fit:cover;">`
+                    : '';
+
+                container.innerHTML = `
+                    <div class="blog-header">
+                        <div class="container">
+                            <div class="blog-meta">
+                                <i class="far fa-calendar"></i> ${date} | 
+                                <i class="far fa-user"></i> ${article.author}
+                            </div>
+                            <h1 style="max-width:900px;">${article.title}</h1>
+                        </div>
+                    </div>
+                    <div class="container blog-content">
+                        ${imgHtml}
+                        ${article.content}
+                        
+                        <hr style="margin: 3rem 0; border:0; border-top:1px solid #eee;">
+                        <a href="index.html" class="btn-text">&larr; กลับหน้าหลัก</a>
+                    </div>
+                `;
+            }
         });
     </script>
 </body>

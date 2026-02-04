@@ -1,0 +1,113 @@
+<!-- Cookie Consent Banner -->
+<div id="cookieConsentBanner" class="cookie-consent-banner">
+    <div class="cookie-consent-content">
+        <div class="cookie-consent-text">
+            <h3><i class="fas fa-cookie-bite"></i> เราใช้คุกกี้</h3>
+            <p>เราใช้คุกกี้เพื่อปรับปรุงประสบการณ์การใช้งานของคุณ วิเคราะห์การเข้าชม และแสดงเนื้อหาที่เหมาะสม
+                การใช้งานเว็บไซต์ต่อถือว่าคุณยอมรับ
+                <a href="privacy.html">นโยบายความเป็นส่วนตัว</a> และ
+                <a href="terms.html">ข้อกำหนดการใช้งาน</a> ของเรา
+            </p>
+        </div>
+        <div class="cookie-consent-actions">
+            <button id="acceptAllCookies" class="cookie-btn cookie-btn-accept">
+                <i class="fas fa-check"></i> ยอมรับทั้งหมด
+            </button>
+            <button id="cookieSettings" class="cookie-btn cookie-btn-settings">
+                <i class="fas fa-cog"></i> ตั้งค่า
+            </button>
+            <button id="declineAllCookies" class="cookie-btn cookie-btn-decline">
+                ปฏิเสธ
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Cookie Settings Modal -->
+<div id="cookieSettingsModal" class="cookie-settings-modal">
+    <div class="cookie-settings-content">
+        <div class="cookie-settings-header">
+            <h2><i class="fas fa-cookie-bite"></i> การตั้งค่าคุกกี้</h2>
+            <button id="closeSettings" class="cookie-settings-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="cookie-settings-body">
+            <p style="margin-bottom: 1.5rem; color: var(--text-muted);">
+                เลือกประเภทคุกกี้ที่คุณต้องการอนุญาต คุกกี้บางประเภทจำเป็นสำหรับการทำงานของเว็บไซต์
+            </p>
+
+            <!-- Necessary Cookies -->
+            <div class="cookie-category">
+                <div class="cookie-category-header">
+                    <h3><i class="fas fa-shield-alt"></i> คุกกี้ที่จำเป็น</h3>
+                    <label class="cookie-toggle">
+                        <input type="checkbox" checked disabled>
+                        <span class="cookie-toggle-slider"></span>
+                    </label>
+                </div>
+                <p class="cookie-category-description">
+                    คุกกี้เหล่านี้จำเป็นสำหรับการทำงานพื้นฐานของเว็บไซต์ เช่น การจดจำรายการในตะกร้าสินค้า
+                    การรักษาความปลอดภัย และการเข้าสู่ระบบ ไม่สามารถปิดการใช้งานได้
+                </p>
+            </div>
+
+            <!-- Analytics Cookies -->
+            <div class="cookie-category">
+                <div class="cookie-category-header">
+                    <h3><i class="fas fa-chart-line"></i> คุกกี้เพื่อการวิเคราะห์</h3>
+                    <label class="cookie-toggle">
+                        <input type="checkbox" id="analyticsCookies">
+                        <span class="cookie-toggle-slider"></span>
+                    </label>
+                </div>
+                <p class="cookie-category-description">
+                    คุกกี้เหล่านี้ช่วยให้เราเข้าใจว่าผู้เยี่ยมชมใช้งานเว็บไซต์อย่างไร
+                    เพื่อนำข้อมูลไปปรับปรุงและพัฒนาเว็บไซต์ให้ดีขึ้น
+                    เช่น Google Analytics
+                </p>
+            </div>
+
+            <!-- Marketing Cookies -->
+            <div class="cookie-category">
+                <div class="cookie-category-header">
+                    <h3><i class="fas fa-bullhorn"></i> คุกกี้เพื่อการตลาด</h3>
+                    <label class="cookie-toggle">
+                        <input type="checkbox" id="marketingCookies">
+                        <span class="cookie-toggle-slider"></span>
+                    </label>
+                </div>
+                <p class="cookie-category-description">
+                    คุกกี้เหล่านี้ใช้เพื่อแสดงโฆษณาที่เกี่ยวข้องกับความสนใจของคุณ
+                    และวัดประสิทธิภาพของแคมเปญการตลาด
+                    เช่น Facebook Pixel, Google Ads
+                </p>
+            </div>
+
+            <!-- Preference Cookies -->
+            <div class="cookie-category">
+                <div class="cookie-category-header">
+                    <h3><i class="fas fa-sliders-h"></i> คุกกี้เพื่อการตั้งค่า</h3>
+                    <label class="cookie-toggle">
+                        <input type="checkbox" id="preferencesCookies">
+                        <span class="cookie-toggle-slider"></span>
+                    </label>
+                </div>
+                <p class="cookie-category-description">
+                    คุกกี้เหล่านี้จดจำการตั้งค่าของคุณ เช่น ภาษาที่เลือก ขนาดตัวอักษร
+                    เพื่อให้คุณได้รับประสบการณ์ที่เหมาะสมกับความต้องการ
+                </p>
+            </div>
+        </div>
+
+        <div class="cookie-settings-footer">
+            <button id="savePreferences" class="btn btn-primary">
+                <i class="fas fa-save"></i> บันทึกการตั้งค่า
+            </button>
+            <button id="acceptAllCookies2" class="btn btn-outline" onclick="window.cookieConsent.acceptAll()">
+                <i class="fas fa-check"></i> ยอมรับทั้งหมด
+            </button>
+        </div>
+    </div>
+</div>

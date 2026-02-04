@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>500 - เกิดข้อผิดพลาด | Megger Thailand</title>
+    <meta name="description" content="ขออภัย เกิดข้อผิดพลาดในระบบ กรุณาลองใหม่อีกครั้งในภายหลัง">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .error-container {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .error-content {
+            max-width: 600px;
+        }
+
+        .error-code {
+            font-size: clamp(6rem, 15vw, 12rem);
+            font-weight: 800;
+            color: var(--error-color);
+            line-height: 1;
+            margin-bottom: 1rem;
+            text-shadow: 4px 4px 0 rgba(198, 40, 40, 0.1);
+        }
+
+        .error-icon {
+            font-size: 4rem;
+            color: var(--error-color);
+            margin-bottom: 2rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+
+        .error-title {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .error-description {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .error-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .error-details {
+            margin-top: 3rem;
+            padding: 1.5rem;
+            background: var(--error-bg);
+            border-left: 4px solid var(--error-color);
+            border-radius: var(--radius-sm);
+            text-align: left;
+        }
+
+        .error-details h3 {
+            color: var(--error-color);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .error-details ul {
+            list-style: disc;
+            margin-left: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        .error-details li {
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-support {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--surface-hover);
+            border-radius: var(--radius-md);
+        }
+
+        .contact-support h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .contact-support p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .contact-item i {
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="logo">
+                <i class="fas fa-bolt" style="color:var(--primary-color)"></i> MEGGER <span>THAILAND</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">หน้าแรก</a>
+                <a href="products.html">สินค้า</a>
+                <a href="services.html">บริการ</a>
+                <a href="about.html">เกี่ยวกับเรา</a>
+                <a href="contact.html">ติดต่อเรา</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Error Content -->
+    <div class="error-container">
+        <div class="error-content">
+            <div class="error-icon">
+                <i class="fas fa-server"></i>
+            </div>
+            <div class="error-code">500</div>
+            <h1 class="error-title">เกิดข้อผิดพลาดในระบบ</h1>
+            <p class="error-description">
+                ขออภัยอย่างยิ่ง เกิดข้อผิดพลาดภายในเซิร์ฟเวอร์ของเรา
+                ทีมงานของเราได้รับแจ้งเหตุการณ์นี้แล้ว และกำลังดำเนินการแก้ไข
+                กรุณาลองใหม่อีกครั้งในอีกสักครู่
+            </p>
+
+            <div class="error-actions">
+                <a href="javascript:location.reload()" class="btn btn-primary">
+                    <i class="fas fa-redo"></i> ลองใหม่อีกครั้ง
+                </a>
+                <a href="index.html" class="btn btn-outline">
+                    <i class="fas fa-home"></i> กลับหน้าแรก
+                </a>
+            </div>
+
+            <div class="error-details">
+                <h3><i class="fas fa-lightbulb"></i> สิ่งที่คุณสามารถทำได้:</h3>
+                <ul>
+                    <li>รอสักครู่แล้วลองรีเฟรชหน้านี้อีกครั้ง</li>
+                    <li>ล้างแคชและคุกกี้ของเบราว์เซอร์</li>
+                    <li>ลองใช้เบราว์เซอร์อื่น</li>
+                    <li>ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตของคุณ</li>
+                    <li>หากปัญหายังคงอยู่ กรุณาติดต่อทีมสนับสนุนของเรา</li>
+                </ul>
+            </div>
+
+            <div class="contact-support">
+                <h3>ต้องการความช่วยเหลือ?</h3>
+                <p>หากปัญหายังคงอยู่ กรุณาติดต่อทีมสนับสนุนของเรา เราพร้อมช่วยเหลือคุณ</p>
+                <div class="contact-info">
+                    <a href="tel:02-123-4567" class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>02-123-4567</span>
+                    </a>
+                    <a href="mailto:support@megger.co.th" class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>support@megger.co.th</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>Megger Thailand</h4>
+                <p style="color:rgba(255,255,255,0.7)">ผู้นำด้านเครื่องมือวัดและทดสอบไฟฟ้าแรงสูงครบวงจร</p>
+            </div>
+            <div class="footer-col">
+                <h4>เมนูลัด</h4>
+                <ul>
+                    <li><a href="about.html">เกี่ยวกับเรา</a></li>
+                    <li><a href="contact.html">ติดต่อเรา</a></li>
+                    <li><a href="privacy.html">นโยบายความเป็นส่วนตัว</a></li>
+                    <li><a href="terms.html">ข้อกำหนดการใช้งาน</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>บริการลูกค้า</h4>
+                <ul>
+                    <li><a href="#">แจ้งซ่อมสินค้า</a></li>
+                    <li><a href="contact.html">ติดต่อเรา</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>ติดต่อสอบถาม</h4>
+                <p style="color:#999; font-size:0.9rem;">
+                    <i class="fas fa-map-marker-alt"></i> 123 อาคารตัวอย่าง กรุงเทพฯ<br>
+                    <i class="fas fa-phone"></i> 02-123-4567<br>
+                    <i class="fas fa-envelope"></i> sales@megger.co.th
+                </p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

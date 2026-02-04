@@ -4,8 +4,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us - Megger Thailand</title>
+    <meta name="description"
+        content="ทำความรู้จักกับ Megger Thailand ผู้นำด้านนวัตกรรมการวัดและทดสอบไฟฟ้าที่มีประวัติยาวนานกว่า 130 ปี มุ่งมั่นสู่ความเป็นเลิศในอุตสาหกรรมไฟฟ้า">
+    <meta name="keywords" content="Megger history, เกี่ยวกับเรา, Megger Thailand, นวัตกรรมไฟฟ้า, ทดสอบไฟฟ้า">
+    <link rel="canonical" href="https://www.megger.co.th/about.html">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="เกี่ยวกับเรา - Megger Thailand">
+    <meta property="og:description" content="130 ปีแห่งความเป็นเลิศด้านนวัตกรรมการวัดและทดสอบไฟฟ้าที่โลกไว้วางใจ">
+    <meta property="og:image" content="https://www.megger.co.th/images/og-about.jpg">
+    <meta property="og:url" content="https://www.megger.co.th/about.html">
+    <meta property="og:type" content="website">
+
     <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/cookie-consent.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         .about-hero {
@@ -123,19 +135,30 @@
             <div class="footer-col">
                 <h4>Megger Thailand</h4>
                 <p style="color:rgba(255,255,255,0.7)">ผู้นำด้านเครื่องมือวัดและทดสอบไฟฟ้าแรงสูงครบวงจร</p>
+                <div class="d-flex gap-sm mt-3" style="align-items:center;">
+                    <a href="#" style="color:white;"><i class="fab fa-facebook fa-lg"></i></a>
+                    <a href="https://lin.ee/uC7cOCh" target="_blank" style="display:inline-flex; align-items:center;">
+                        <img src="https://scdn.line-apps.com/n/line_add_friends/btn/th.png" alt="เพิ่มเพื่อน"
+                            height="28" border="0">
+                    </a>
+                    <a href="#" style="color:white;"><i class="fab fa-youtube fa-lg"></i></a>
+                </div>
             </div>
             <div class="footer-col">
                 <h4>เมนูลัด</h4>
                 <ul>
                     <li><a href="about.html">เกี่ยวกับเรา</a></li>
                     <li><a href="contact.html">ติดต่อเรา</a></li>
+                    <li><a href="privacy.html">นโยบายความเป็นส่วนตัว</a></li>
+                    <li><a href="terms.html">ข้อกำหนดการใช้งาน</a></li>
                 </ul>
             </div>
             <div class="footer-col">
                 <h4>บริการลูกค้า</h4>
                 <ul>
                     <li><a href="#">แจ้งซ่อมสินค้า</a></li>
-                    <li><a href="#">ติดต่อเรา</a></li>
+                    <li><a href="contact.html">ติดต่อเรา</a></li>
+                    <li><a href="javascript:manageCookiePreferences()">จัดการคุกกี้</a></li>
                 </ul>
             </div>
             <div class="footer-col">
@@ -149,6 +172,105 @@
         </div>
     </footer>
 
+    <!-- Cookie Consent Banner -->
+    <div id="cookieConsentBanner" class="cookie-consent-banner">
+        <div class="cookie-consent-content">
+            <div class="cookie-consent-text">
+                <h3><i class="fas fa-cookie-bite"></i> เราใช้คุกกี้</h3>
+                <p>เราใช้คุกกี้เพื่อปรับปรุงประสบการณ์การใช้งานของคุณ วิเคราะห์การเข้าชม และแสดงเนื้อหาที่เหมาะสม
+                    การใช้งานเว็บไซต์ต่อถือว่าคุณยอมรับ
+                    <a href="privacy.html">นโยบายความเป็นส่วนตัว</a> และ
+                    <a href="terms.html">ข้อกำหนดการใช้งาน</a> ของเรา
+                </p>
+            </div>
+            <div class="cookie-consent-actions">
+                <button id="acceptAllCookies" class="cookie-btn cookie-btn-accept">
+                    <i class="fas fa-check"></i> ยอมรับทั้งหมด
+                </button>
+                <button id="cookieSettings" class="cookie-btn cookie-btn-settings">
+                    <i class="fas fa-cog"></i> ตั้งค่า
+                </button>
+                <button id="declineAllCookies" class="cookie-btn cookie-btn-decline">
+                    ปฏิเสธ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Settings Modal -->
+    <div id="cookieSettingsModal" class="cookie-settings-modal">
+        <div class="cookie-settings-content">
+            <div class="cookie-settings-header">
+                <h2><i class="fas fa-cookie-bite"></i> การตั้งค่าคุกกี้</h2>
+                <button id="closeSettings" class="cookie-settings-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="cookie-settings-body">
+                <p style="margin-bottom: 1.5rem; color: var(--text-muted);">
+                    เลือกประเภทคุกกี้ที่คุณต้องการอนุญาต คุกกี้บางประเภทจำเป็นสำหรับการทำงานของเว็บไซต์
+                </p>
+                <div class="cookie-category">
+                    <div class="cookie-category-header">
+                        <h3><i class="fas fa-shield-alt"></i> คุกกี้ที่จำเป็น</h3>
+                        <label class="cookie-toggle">
+                            <input type="checkbox" checked disabled>
+                            <span class="cookie-toggle-slider"></span>
+                        </label>
+                    </div>
+                    <p class="cookie-category-description">
+                        คุกกี้เหล่านี้จำเป็นสำหรับการทำงานพื้นฐานของเว็บไซต์ ไม่สามารถปิดการใช้งานได้
+                    </p>
+                </div>
+                <div class="cookie-category">
+                    <div class="cookie-category-header">
+                        <h3><i class="fas fa-chart-line"></i> คุกกี้เพื่อการวิเคราะห์</h3>
+                        <label class="cookie-toggle">
+                            <input type="checkbox" id="analyticsCookies">
+                            <span class="cookie-toggle-slider"></span>
+                        </label>
+                    </div>
+                    <p class="cookie-category-description">
+                        ช่วยให้เราเข้าใจว่าผู้เยี่ยมชมใช้งานเว็บไซต์อย่างไร เช่น Google Analytics
+                    </p>
+                </div>
+                <div class="cookie-category">
+                    <div class="cookie-category-header">
+                        <h3><i class="fas fa-bullhorn"></i> คุกกี้เพื่อการตลาด</h3>
+                        <label class="cookie-toggle">
+                            <input type="checkbox" id="marketingCookies">
+                            <span class="cookie-toggle-slider"></span>
+                        </label>
+                    </div>
+                    <p class="cookie-category-description">
+                        ใช้เพื่อแสดงโฆษณาที่เกี่ยวข้องกับความสนใจของคุณ
+                    </p>
+                </div>
+                <div class="cookie-category">
+                    <div class="cookie-category-header">
+                        <h3><i class="fas fa-sliders-h"></i> คุกกี้เพื่อการตั้งค่า</h3>
+                        <label class="cookie-toggle">
+                            <input type="checkbox" id="preferencesCookies">
+                            <span class="cookie-toggle-slider"></span>
+                        </label>
+                    </div>
+                    <p class="cookie-category-description">
+                        จดจำการตั้งค่าของคุณ เช่น ภาษาที่เลือก
+                    </p>
+                </div>
+            </div>
+            <div class="cookie-settings-footer">
+                <button id="savePreferences" class="btn btn-primary">
+                    <i class="fas fa-save"></i> บันทึกการตั้งค่า
+                </button>
+                <button class="btn btn-outline" onclick="window.cookieConsent.acceptAll()">
+                    <i class="fas fa-check"></i> ยอมรับทั้งหมด
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/cookie-consent.js"></script>
 </body>
 
 </html>
